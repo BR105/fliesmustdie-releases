@@ -41,19 +41,37 @@
 
   h2.seccion { font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; color: var(--suave); margin: 0 0 12px; }
 
-  /* Capturas: tira que se arrastra con el dedo y se detiene en cada una. */
+  /* Video: no se descarga hasta que lo tocan; mientras se ve la portada. */
+  .video { margin: 22px 0 26px; }
+  .video video {
+    width: 100%; height: auto; display: block; background: #000;
+    border-radius: 14px; border: 1px solid var(--borde);
+  }
+
+  /* Carrusel: se arrastra con el dedo, se detiene en cada una y avanza solo. */
+  .carrusel { margin: 0 0 30px; }
   .tira {
     display: flex; align-items: flex-start;   /* sin esto el flex estira la imagen y se come el 16/9 */
     gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
-    margin: 24px -16px 30px; padding: 0 16px 10px; scrollbar-width: none;
+    margin: 0 -16px; padding: 0 16px 10px; scrollbar-width: none;
+    overscroll-behavior-x: contain;
   }
   .tira::-webkit-scrollbar { display: none; }
   /* height:auto es obligatorio: con los atributos width/height del <img>, el alto
-     del atributo gana y la imagen saldria de 720 px de alto. */
+     del atributo gana y la imagen saldria de 1080 px de alto. */
   .tira img {
     width: min(86vw, 520px); height: auto; flex: none;
     border-radius: 14px; border: 1px solid var(--borde); scroll-snap-align: center;
   }
+  .pie-c { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .pie-c b { font-size: .9rem; font-weight: 700; }
+  .puntos { display: flex; gap: 4px; margin-left: auto; }
+  .puntos button {
+    width: 24px; height: 24px; border: 0; background: none; padding: 0; cursor: pointer;
+    display: grid; place-items: center; -webkit-tap-highlight-color: transparent;
+  }
+  .puntos button::after { content: ""; width: 7px; height: 7px; border-radius: 99px; background: #4b5a41; transition: .3s; }
+  .puntos button[aria-current="true"]::after { width: 20px; background: var(--verde); }
 
   ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
   ol li {
@@ -109,11 +127,24 @@
   <h1>Pruébalo <span>antes que nadie</span></h1>
   <p class="intro">Eres un alien harto de las moscas mutantes. Dispara y sobrevive en 8 planetas.</p>
 
-  <div class="tira">
-    <img src="img/1_ferrox.webp" alt="Ferrox, desierto de óxido" width="1280" height="720" loading="eager">
-    <img src="img/2_tormenta.webp" alt="Una mosca dentro de la tormenta" width="1280" height="720" loading="lazy">
-    <img src="img/3_chataris.webp" alt="Chataris, basurero espacial" width="1280" height="720" loading="lazy">
-    <img src="img/4_opsira.webp" alt="Opsira, frutas gigantes podridas" width="1280" height="720" loading="lazy">
+  <div class="video">
+    <video id="demo" poster="img/portada.jpg" controls loop muted playsinline preload="none"
+           width="1280" height="720"></video>
+  </div>
+
+  <div class="carrusel">
+    <div class="tira" id="tira">
+      <img src="img/1-ferrox-disparo.webp" alt="Ferrox" width="1920" height="1080" loading="eager">
+      <img src="img/2-crionix-golpe.webp" alt="Crionix" width="1920" height="1080" loading="lazy">
+      <img src="img/3-magmora-explosion.webp" alt="Magmora" width="1920" height="1080" loading="lazy">
+      <img src="img/4-cristalia-escudos.webp" alt="Cristalia" width="1920" height="1080" loading="lazy">
+      <img src="img/5-origen-reina.webp" alt="Origen" width="1920" height="1080" loading="lazy">
+      <img src="img/6-micelia-zix.webp" alt="Micelia" width="1920" height="1080" loading="lazy">
+    </div>
+    <div class="pie-c">
+      <b id="rotulo" aria-live="polite">Ferrox</b>
+      <div class="puntos" id="puntos"></div>
+    </div>
   </div>
 
   <h2 class="seccion">Cómo unirte</h2>
@@ -153,6 +184,55 @@
   <footer>Flies Must Die · Gecko Apps · <a href="privacidad.html">Política de privacidad</a></footer>
 </main>
 <script>
+  // ---------- Video ----------
+  // La fuente se elige por ancho de pantalla: en celular, la mitad de peso.
+  // preload="none": no se descarga hasta que lo tocan.
+  document.getElementById('demo').src =
+    innerWidth < 700 ? 'video/juego-movil.mp4' : 'video/juego.mp4';
+
+  // ---------- Carrusel ----------
+  var tira = document.getElementById('tira'), puntos = document.getElementById('puntos');
+  var rotulo = document.getElementById('rotulo');
+  var fotos = [].slice.call(tira.querySelectorAll('img'));
+  var actual = 0, quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, reloj;
+
+  fotos.forEach(function (f, i) {
+    var b = document.createElement('button');
+    b.setAttribute('aria-label', f.alt);
+    b.addEventListener('click', function () { ir(i); reiniciar(); });
+    puntos.appendChild(b);
+  });
+
+  function ir(i) {
+    actual = (i + fotos.length) % fotos.length;
+    // scrollIntoView movería también la página; esto solo mueve la tira.
+    tira.scrollTo({ left: fotos[actual].offsetLeft - tira.offsetLeft, behavior: quieto ? 'auto' : 'smooth' });
+    pintar();
+  }
+  function pintar() {
+    rotulo.textContent = fotos[actual].alt;
+    puntos.querySelectorAll('button').forEach(function (b, i) { b.setAttribute('aria-current', i === actual); });
+  }
+  function reiniciar() {
+    clearInterval(reloj);
+    if (!quieto) reloj = setInterval(function () { if (!document.hidden) ir(actual + 1); }, 3600);
+  }
+  // Al arrastrar, manda el dedo: se para el automático y el punto sigue a la foto del centro.
+  tira.addEventListener('pointerdown', function () { clearInterval(reloj); });
+  var espera;
+  tira.addEventListener('scroll', function () {
+    clearTimeout(espera);
+    espera = setTimeout(function () {
+      var centro = tira.scrollLeft + tira.clientWidth / 2, mejor = 0, dist = 1e9;
+      fotos.forEach(function (f, i) {
+        var d = Math.abs(f.offsetLeft - tira.offsetLeft + f.offsetWidth / 2 - centro);
+        if (d < dist) { dist = d; mejor = i; }
+      });
+      if (mejor !== actual) { actual = mejor; pintar(); }
+    }, 90);
+  }, { passive: true });
+  pintar(); reiniciar();
+
   // ---------- Aviso dentro de Facebook o Instagram ----------
   var ua = navigator.userAgent || '';
   if (/FBAN|FBAV|FB_IAB|Instagram/i.test(ua)) {
