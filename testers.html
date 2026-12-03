@@ -4,42 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prueba Flies Must Die</title>
-<meta name="description" content="Únete a la prueba de Flies Must Die, un juego de acción para Android.">
+<meta name="description" content="Eres un alien harto de las moscas mutantes. Únete a la prueba en Android.">
 <meta property="og:title" content="Prueba Flies Must Die antes que nadie">
-<meta property="og:description" content="Un alien contra oleadas de moscas. Únete a la prueba en tres pasos.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='30' rx='22' ry='26' fill='%235ec63a'/%3E%3Cellipse cx='23' cy='27' rx='7' ry='9' fill='%23161616' transform='rotate(-18 23 27)'/%3E%3Cellipse cx='41' cy='27' rx='7' ry='9' fill='%23161616' transform='rotate(18 41 27)'/%3E%3C/svg%3E">
+<meta property="og:description" content="Dispara y sobrevive en 8 planetas. Únete a la prueba en Android.">
+<meta property="og:image" content="https://br105.github.io/fliesmustdie-releases/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono.webp">
 <style>
   :root {
     color-scheme: dark;
-    --fondo: #080c08; --texto: #f2f6f0; --suave: #a3b09e;
-    --tarjeta: rgba(255,255,255,.045); --borde: rgba(255,255,255,.09);
-    --acento: #5ec63a; --azul: #1c7df0; --hecho: #4ade80;
+    --fondo: #12240A; --texto: #f3f7ee; --suave: #b3c3a6;
+    --tarjeta: rgba(255,255,255,.05); --borde: rgba(255,255,255,.1);
+    --verde: #7DFF3C; --naranja: #FF8A1F; --vino: #5C1010; --hecho: #7DFF3C;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; min-height: 100vh; color: var(--texto); background: var(--fondo);
     font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: hidden;
   }
-  /* Luz de fondo con los colores del alien: verde cabeza, azul traje. */
+  /* El mismo calor del arte de portada: naranja arriba, vino abajo, muy difuminado. */
   body::before {
-    content: ""; position: fixed; inset: -20% -20% auto; height: 80vh; z-index: -1; filter: blur(70px); opacity: .32;
-    background: radial-gradient(40% 50% at 28% 35%, #5ec63a, transparent 70%),
-                radial-gradient(35% 45% at 76% 32%, #1c7df0, transparent 70%);
+    content: ""; position: fixed; inset: -10% -20% auto; height: 90vh; z-index: -1; filter: blur(80px); opacity: .5;
+    background: radial-gradient(60% 55% at 50% 12%, var(--naranja), transparent 72%),
+                radial-gradient(70% 50% at 50% 48%, var(--vino), transparent 75%);
   }
-  main { max-width: 600px; margin: 0 auto; padding: 32px 16px 56px; }
+  main { max-width: 620px; margin: 0 auto; padding: 28px 16px 56px; }
 
   .cabeza { display: flex; align-items: center; gap: 12px; }
-  .logo { width: 68px; height: 68px; border-radius: 16px; background: #10180f;
-          border: 1px solid var(--borde); display: grid; place-items: center; }
-  .logo svg { width: 46px; height: 46px; }
-  .nombre { font-weight: 800; font-size: 1.45rem; letter-spacing: .01em; }
-  .nombre small { display: block; font-weight: 500; font-size: .8rem; color: var(--suave); letter-spacing: 0; }
+  .cabeza img { width: 68px; height: 68px; border-radius: 16px; }
+  .nombre { font-weight: 800; font-size: 1.45rem; }
+  .nombre small { display: block; font-weight: 500; font-size: .8rem; color: var(--suave); }
 
   h1 { font-size: clamp(1.9rem, 6.6vw, 2.6rem); line-height: 1.06; margin: 18px 0 12px; }
-  h1 span { color: var(--acento); }
+  h1 span { color: var(--verde); }
   .intro { color: var(--suave); margin: 0; }
 
-  .etiquetas { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 30px; }
+  .etiquetas { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 28px; }
   .etiquetas span {
     font-size: .82rem; padding: 6px 12px; border-radius: 999px;
     border: 1px solid var(--borde); background: var(--tarjeta);
@@ -47,39 +47,61 @@
 
   h2.seccion { font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; color: var(--suave); margin: 0 0 12px; }
 
+  /* Capturas: tira que se arrastra con el dedo y se detiene en cada una. */
+  .tira {
+    display: flex; align-items: flex-start;   /* sin esto el flex estira la imagen y se come el 16/9 */
+    gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -16px 28px; padding: 0 16px 10px; scrollbar-width: none;
+  }
+  .tira::-webkit-scrollbar { display: none; }
+  /* height:auto es obligatorio: con los atributos width/height del <img>, el alto
+     del atributo gana y la imagen saldria de 720 px de alto. */
+  .tira img {
+    width: min(86vw, 520px); height: auto; flex: none;
+    border-radius: 14px; border: 1px solid var(--borde); scroll-snap-align: center;
+  }
+
+  /* Los bichos, recortados sobre el fondo. */
+  .bichos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 30px; text-align: center; }
+  .bichos img { width: 100%; height: 92px; object-fit: contain; display: block; }
+  .bichos b { display: block; font-size: .72rem; font-weight: 600; color: var(--suave); margin-top: 2px; }
+
   ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
   ol li {
     background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 18px; padding: 18px;
     display: grid; grid-template-columns: 40px 1fr; gap: 2px 14px; align-items: start;
     transition: border-color .2s;
   }
-  ol li.listo { border-color: rgba(74, 222, 128, .5); }
+  ol li.listo { border-color: rgba(125, 255, 60, .5); }
   .num {
     grid-row: span 3; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
-    font-weight: 800; background: rgba(94, 198, 58, .14); color: var(--acento); border: 1px solid rgba(94, 198, 58, .35);
+    font-weight: 800; background: rgba(125, 255, 60, .14); color: var(--verde); border: 1px solid rgba(125, 255, 60, .35);
   }
-  li.listo .num { background: rgba(74, 222, 128, .18); color: var(--hecho); border-color: rgba(74, 222, 128, .5); }
+  li.listo .num { background: rgba(125, 255, 60, .22); }
   li.listo .num::after { content: "✓"; }
   li.listo .num span { display: none; }
   ol h3 { margin: 4px 0 2px; font-size: 1.06rem; }
   .paso { margin: 0 0 12px; color: var(--suave); font-size: .95rem; }
+  .paso:last-child { margin-bottom: 0; }
   .boton {
-    display: inline-block; text-decoration: none; font-weight: 700; font-size: .95rem;
-    padding: 11px 18px; border-radius: 12px; background: var(--acento); color: #06210a;
+    display: inline-block; text-decoration: none; font-weight: 800; font-size: .95rem;
+    padding: 11px 18px; border-radius: 12px; background: var(--verde); color: #0d2305;
   }
   .boton:active { transform: translateY(1px); }
-  .regresa { grid-column: 2; margin: 10px 0 0; font-size: .85rem; color: #cfd8cb; }
+  .regresa { grid-column: 2; margin: 10px 0 0; font-size: .85rem; color: #dbe6d2; }
   .regresa b { color: #fff; }
+  .misma { margin: 0 0 12px; font-size: .9rem; color: var(--verde); }
 
-  .bloque { margin-top: 34px; }
+  .bloque { margin-top: 32px; }
   .bloque h2 { font-size: 1.15rem; margin: 0 0 10px; }
   .bloque ul { margin: 0; padding-left: 20px; color: var(--suave); }
   .bloque li { margin-bottom: 6px; }
+  a { color: var(--verde); }
 
   /* Aviso para quien abre la página desde Facebook o Instagram (su navegador no tiene la cuenta de Google). */
   .aviso {
     display: none; margin: 0 0 18px; padding: 14px 16px; border-radius: 16px; font-size: .92rem;
-    background: rgba(28, 125, 240, .12); border: 1px solid rgba(28, 125, 240, .45);
+    background: rgba(255, 138, 31, .14); border: 1px solid rgba(255, 138, 31, .5);
   }
   .aviso.visible { display: block; }
   .aviso a { color: #fff; font-weight: 700; }
@@ -91,21 +113,28 @@
 <body>
 <main>
   <div class="cabeza">
-    <div class="logo">
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <ellipse cx="32" cy="30" rx="22" ry="26" fill="#5ec63a"/>
-        <ellipse cx="23" cy="27" rx="7" ry="9" fill="#161616" transform="rotate(-18 23 27)"/>
-        <ellipse cx="41" cy="27" rx="7" ry="9" fill="#161616" transform="rotate(18 41 27)"/>
-      </svg>
-    </div>
+    <img src="img/icono.webp" alt="" width="256" height="256">
     <div class="nombre">Flies Must Die<small>Gecko Apps</small></div>
   </div>
 
   <h1>Pruébalo <span>antes que nadie</span></h1>
-  <p class="intro">Un alien contra oleadas de moscas. Para publicarlo en la Play Store, Google
-     necesita testers de verdad. Unirte toma un par de minutos.</p>
+  <p class="intro">Eres un alien harto de las moscas mutantes. Dispara y sobrevive en 8 planetas.</p>
 
-  <div class="etiquetas"><span>Gratis</span><span>Sin anuncios</span><span>Sin cuentas</span><span>Solo Android</span></div>
+  <div class="etiquetas"><span>Gratis</span><span>Sin anuncios</span><span>Sin conexión</span><span>8 planetas</span><span>Solo Android</span></div>
+
+  <div class="tira">
+    <img src="img/1_ferrox.webp" alt="Ferrox, desierto de óxido" width="1280" height="720" loading="eager">
+    <img src="img/2_tormenta.webp" alt="Una mosca dentro de la tormenta" width="1280" height="720" loading="lazy">
+    <img src="img/3_chataris.webp" alt="Chataris, basurero espacial" width="1280" height="720" loading="lazy">
+    <img src="img/4_opsira.webp" alt="Opsira, frutas gigantes podridas" width="1280" height="720" loading="lazy">
+  </div>
+
+  <div class="bichos">
+    <div><img src="img/c_zix.webp" alt="" loading="lazy"><b>Zix</b></div>
+    <div><img src="img/c_kami.webp" alt="" loading="lazy"><b>Kamikaze</b></div>
+    <div><img src="img/c_spit.webp" alt="" loading="lazy"><b>Escupidora</b></div>
+    <div><img src="img/c_queen.webp" alt="" loading="lazy"><b>Reina Mosca</b></div>
+  </div>
 
   <h2 class="seccion">Cómo unirte</h2>
   <div class="aviso" id="aviso">
@@ -113,6 +142,7 @@
     pueden pedirte iniciar sesión. Es más fácil si tocas <b>⋮</b> (arriba a la derecha) y eliges
     <b>Abrir en el navegador</b><span id="enChrome">, o <a href="#">ábrela en Chrome</a></span>.
   </div>
+  <p class="misma">Usa la misma cuenta de Google en los dos pasos y en la Play Store de tu teléfono.</p>
   <ol>
     <li id="p1">
       <span class="num"><span>1</span></span>
@@ -124,24 +154,19 @@
     <li id="p2">
       <span class="num"><span>2</span></span>
       <h3>Acepta ser tester</h3>
-      <p class="paso">Con la misma cuenta de Google, toca "Convertirse en verificador".</p>
+      <p class="paso">Con la misma cuenta, toca "Convertirse en verificador".</p>
       <a class="boton" href="https://play.google.com/apps/testing/com.fliesmustdie.game">Aceptar la prueba</a>
-      <p class="regresa">Cuando diga que ya eres verificador, toca <b>Atrás</b> para volver aquí.</p>
-    </li>
-    <li id="p3">
-      <span class="num"><span>3</span></span>
-      <h3>Descárgalo</h3>
-      <p class="paso">Ábrelo desde la Play Store. Si dice que no está disponible, espera unos minutos.</p>
-      <a class="boton" href="https://play.google.com/store/apps/details?id=com.fliesmustdie.game">Abrir en la Play Store</a>
+      <p class="regresa">Ahí mismo aparece el enlace de Play: <b>instálalo desde ahí</b>. Si dice que no está disponible, espera unos minutos.</p>
     </li>
   </ol>
 
   <section class="bloque">
     <h2>Lo que necesito de ti</h2>
     <ul>
-      <li>La misma cuenta de Google en los tres pasos y en la Play Store de tu teléfono.</li>
-      <li>No te salgas de la prueba ni lo desinstales durante 14 días, y ábrelo al menos una vez al día.</li>
-      <li>Si algo falla, escríbeme a <a href="mailto:geckoappsdev@gmail.com?subject=Flies%20Must%20Die">geckoappsdev@gmail.com</a>.</li>
+      <li>Sigue inscrito al menos 14 días: no te salgas de la prueba ni lo desinstales.</li>
+      <li>Si algo falla o va lento, escríbeme a
+        <a href="mailto:geckoappsdev@gmail.com?subject=Flies%20Must%20Die">geckoappsdev@gmail.com</a>
+        y dime tu modelo de celular.</li>
     </ul>
   </section>
 
