@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba Flies Must Die</title>
+<meta name="description" content="Únete a la prueba de Flies Must Die, un juego de acción para Android.">
+<meta property="og:title" content="Prueba Flies Must Die antes que nadie">
+<meta property="og:description" content="Un alien contra oleadas de moscas. Únete a la prueba en tres pasos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='30' rx='22' ry='26' fill='%235ec63a'/%3E%3Cellipse cx='23' cy='27' rx='7' ry='9' fill='%23161616' transform='rotate(-18 23 27)'/%3E%3Cellipse cx='41' cy='27' rx='7' ry='9' fill='%23161616' transform='rotate(18 41 27)'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: dark;
+    --fondo: #080c08; --texto: #f2f6f0; --suave: #a3b09e;
+    --tarjeta: rgba(255,255,255,.045); --borde: rgba(255,255,255,.09);
+    --acento: #5ec63a; --azul: #1c7df0; --hecho: #4ade80;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--texto); background: var(--fondo);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: hidden;
+  }
+  /* Luz de fondo con los colores del alien: verde cabeza, azul traje. */
+  body::before {
+    content: ""; position: fixed; inset: -20% -20% auto; height: 80vh; z-index: -1; filter: blur(70px); opacity: .32;
+    background: radial-gradient(40% 50% at 28% 35%, #5ec63a, transparent 70%),
+                radial-gradient(35% 45% at 76% 32%, #1c7df0, transparent 70%);
+  }
+  main { max-width: 600px; margin: 0 auto; padding: 32px 16px 56px; }
+
+  .cabeza { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 68px; height: 68px; border-radius: 16px; background: #10180f;
+          border: 1px solid var(--borde); display: grid; place-items: center; }
+  .logo svg { width: 46px; height: 46px; }
+  .nombre { font-weight: 800; font-size: 1.45rem; letter-spacing: .01em; }
+  .nombre small { display: block; font-weight: 500; font-size: .8rem; color: var(--suave); letter-spacing: 0; }
+
+  h1 { font-size: clamp(1.9rem, 6.6vw, 2.6rem); line-height: 1.06; margin: 18px 0 12px; }
+  h1 span { color: var(--acento); }
+  .intro { color: var(--suave); margin: 0; }
+
+  .etiquetas { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 30px; }
+  .etiquetas span {
+    font-size: .82rem; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--borde); background: var(--tarjeta);
+  }
+
+  h2.seccion { font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; color: var(--suave); margin: 0 0 12px; }
+
+  ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  ol li {
+    background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 18px; padding: 18px;
+    display: grid; grid-template-columns: 40px 1fr; gap: 2px 14px; align-items: start;
+    transition: border-color .2s;
+  }
+  ol li.listo { border-color: rgba(74, 222, 128, .5); }
+  .num {
+    grid-row: span 3; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 800; background: rgba(94, 198, 58, .14); color: var(--acento); border: 1px solid rgba(94, 198, 58, .35);
+  }
+  li.listo .num { background: rgba(74, 222, 128, .18); color: var(--hecho); border-color: rgba(74, 222, 128, .5); }
+  li.listo .num::after { content: "✓"; }
+  li.listo .num span { display: none; }
+  ol h3 { margin: 4px 0 2px; font-size: 1.06rem; }
+  .paso { margin: 0 0 12px; color: var(--suave); font-size: .95rem; }
+  .boton {
+    display: inline-block; text-decoration: none; font-weight: 700; font-size: .95rem;
+    padding: 11px 18px; border-radius: 12px; background: var(--acento); color: #06210a;
+  }
+  .boton:active { transform: translateY(1px); }
+  .regresa { grid-column: 2; margin: 10px 0 0; font-size: .85rem; color: #cfd8cb; }
+  .regresa b { color: #fff; }
+
+  .bloque { margin-top: 34px; }
+  .bloque h2 { font-size: 1.15rem; margin: 0 0 10px; }
+  .bloque ul { margin: 0; padding-left: 20px; color: var(--suave); }
+  .bloque li { margin-bottom: 6px; }
+
+  /* Aviso para quien abre la página desde Facebook o Instagram (su navegador no tiene la cuenta de Google). */
+  .aviso {
+    display: none; margin: 0 0 18px; padding: 14px 16px; border-radius: 16px; font-size: .92rem;
+    background: rgba(28, 125, 240, .12); border: 1px solid rgba(28, 125, 240, .45);
+  }
+  .aviso.visible { display: block; }
+  .aviso a { color: #fff; font-weight: 700; }
+
+  footer { margin-top: 40px; color: var(--suave); font-size: .85rem; text-align: center; }
+  footer a { color: var(--suave); }
+</style>
+</head>
+<body>
+<main>
+  <div class="cabeza">
+    <div class="logo">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <ellipse cx="32" cy="30" rx="22" ry="26" fill="#5ec63a"/>
+        <ellipse cx="23" cy="27" rx="7" ry="9" fill="#161616" transform="rotate(-18 23 27)"/>
+        <ellipse cx="41" cy="27" rx="7" ry="9" fill="#161616" transform="rotate(18 41 27)"/>
+      </svg>
+    </div>
+    <div class="nombre">Flies Must Die<small>Gecko Apps</small></div>
+  </div>
+
+  <h1>Pruébalo <span>antes que nadie</span></h1>
+  <p class="intro">Un alien contra oleadas de moscas. Para publicarlo en la Play Store, Google
+     necesita testers de verdad. Unirte toma un par de minutos.</p>
+
+  <div class="etiquetas"><span>Gratis</span><span>Sin anuncios</span><span>Sin cuentas</span><span>Solo Android</span></div>
+
+  <h2 class="seccion">Cómo unirte</h2>
+  <div class="aviso" id="aviso">
+    Estás viendo esto dentro de Facebook o Instagram. Ahí no está abierta tu cuenta de Google, así que los pasos
+    pueden pedirte iniciar sesión. Es más fácil si tocas <b>⋮</b> (arriba a la derecha) y eliges
+    <b>Abrir en el navegador</b><span id="enChrome">, o <a href="#">ábrela en Chrome</a></span>.
+  </div>
+  <ol>
+    <li id="p1">
+      <span class="num"><span>1</span></span>
+      <h3>Únete al grupo</h3>
+      <p class="paso">Es un grupo de Google: toca "Unirse al grupo". No recibirás correos.</p>
+      <a class="boton" href="https://groups.google.com/g/fliesmustdie-testers">Unirme al grupo</a>
+      <p class="regresa">Cuando te hayas unido, toca <b>Atrás</b> para volver aquí y seguir con el paso 2.</p>
+    </li>
+    <li id="p2">
+      <span class="num"><span>2</span></span>
+      <h3>Acepta ser tester</h3>
+      <p class="paso">Con la misma cuenta de Google, toca "Convertirse en verificador".</p>
+      <a class="boton" href="https://play.google.com/apps/testing/com.fliesmustdie.game">Aceptar la prueba</a>
+      <p class="regresa">Cuando diga que ya eres verificador, toca <b>Atrás</b> para volver aquí.</p>
+    </li>
+    <li id="p3">
+      <span class="num"><span>3</span></span>
+      <h3>Descárgalo</h3>
+      <p class="paso">Ábrelo desde la Play Store. Si dice que no está disponible, espera unos minutos.</p>
+      <a class="boton" href="https://play.google.com/store/apps/details?id=com.fliesmustdie.game">Abrir en la Play Store</a>
+    </li>
+  </ol>
+
+  <section class="bloque">
+    <h2>Lo que necesito de ti</h2>
+    <ul>
+      <li>La misma cuenta de Google en los tres pasos y en la Play Store de tu teléfono.</li>
+      <li>No te salgas de la prueba ni lo desinstales durante 14 días, y ábrelo al menos una vez al día.</li>
+      <li>Si algo falla, escríbeme a <a href="mailto:geckoappsdev@gmail.com?subject=Flies%20Must%20Die">geckoappsdev@gmail.com</a>.</li>
+    </ul>
+  </section>
+
+  <footer>Flies Must Die · Gecko Apps · <a href="privacidad.html">Política de privacidad</a></footer>
+</main>
+<script>
+  // ---------- Aviso dentro de Facebook o Instagram ----------
+  var ua = navigator.userAgent || '';
+  if (/FBAN|FBAV|FB_IAB|Instagram/i.test(ua)) {
+    document.getElementById('aviso').classList.add('visible');
+    var enChrome = document.querySelector('#enChrome a');
+    if (/Android/i.test(ua)) {
+      enChrome.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
+    } else {
+      document.getElementById('enChrome').remove();
+    }
+  }
+
+  // ---------- Pasos ----------
+  // Marca como hecho cada paso al tocar su botón (solo en este navegador), para saber en cuál vas.
+  document.querySelectorAll('ol > li').forEach(function (li) {
+    var clave = 'fmd_' + li.id;
+    try { if (localStorage.getItem(clave)) li.classList.add('listo'); } catch (e) {}
+    li.querySelector('a').addEventListener('click', function () {
+      li.classList.add('listo');
+      try { localStorage.setItem(clave, '1'); } catch (e) {}
+    });
+  });
+</script>
+</body>
+</html>
