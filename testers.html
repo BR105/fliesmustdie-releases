@@ -39,19 +39,13 @@
   h1 span { color: var(--verde); }
   .intro { color: var(--suave); margin: 0; }
 
-  .etiquetas { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 28px; }
-  .etiquetas span {
-    font-size: .82rem; padding: 6px 12px; border-radius: 999px;
-    border: 1px solid var(--borde); background: var(--tarjeta);
-  }
-
   h2.seccion { font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; color: var(--suave); margin: 0 0 12px; }
 
   /* Capturas: tira que se arrastra con el dedo y se detiene en cada una. */
   .tira {
     display: flex; align-items: flex-start;   /* sin esto el flex estira la imagen y se come el 16/9 */
     gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
-    margin: 0 -16px 28px; padding: 0 16px 10px; scrollbar-width: none;
+    margin: 24px -16px 30px; padding: 0 16px 10px; scrollbar-width: none;
   }
   .tira::-webkit-scrollbar { display: none; }
   /* height:auto es obligatorio: con los atributos width/height del <img>, el alto
@@ -60,11 +54,6 @@
     width: min(86vw, 520px); height: auto; flex: none;
     border-radius: 14px; border: 1px solid var(--borde); scroll-snap-align: center;
   }
-
-  /* Los bichos, recortados sobre el fondo. */
-  .bichos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 30px; text-align: center; }
-  .bichos img { width: 100%; height: 92px; object-fit: contain; display: block; }
-  .bichos b { display: block; font-size: .72rem; font-weight: 600; color: var(--suave); margin-top: 2px; }
 
   ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
   ol li {
@@ -120,20 +109,11 @@
   <h1>Pruébalo <span>antes que nadie</span></h1>
   <p class="intro">Eres un alien harto de las moscas mutantes. Dispara y sobrevive en 8 planetas.</p>
 
-  <div class="etiquetas"><span>Gratis</span><span>Sin anuncios</span><span>Sin conexión</span><span>8 planetas</span><span>Solo Android</span></div>
-
   <div class="tira">
     <img src="img/1_ferrox.webp" alt="Ferrox, desierto de óxido" width="1280" height="720" loading="eager">
     <img src="img/2_tormenta.webp" alt="Una mosca dentro de la tormenta" width="1280" height="720" loading="lazy">
     <img src="img/3_chataris.webp" alt="Chataris, basurero espacial" width="1280" height="720" loading="lazy">
     <img src="img/4_opsira.webp" alt="Opsira, frutas gigantes podridas" width="1280" height="720" loading="lazy">
-  </div>
-
-  <div class="bichos">
-    <div><img src="img/c_zix.webp" alt="" loading="lazy"><b>Zix</b></div>
-    <div><img src="img/c_kami.webp" alt="" loading="lazy"><b>Kamikaze</b></div>
-    <div><img src="img/c_spit.webp" alt="" loading="lazy"><b>Escupidora</b></div>
-    <div><img src="img/c_queen.webp" alt="" loading="lazy"><b>Reina Mosca</b></div>
   </div>
 
   <h2 class="seccion">Cómo unirte</h2>
