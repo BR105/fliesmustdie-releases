@@ -90,6 +90,10 @@
   .mosaico a { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--borde); }
   .mosaico a:first-child { grid-column: 1 / -1; }
   .mosaico img { width: 100%; height: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+  /* Capturas del celular: todas iguales y a su proporción, para no cortar los controles. */
+  .capturas { margin-top: 16px; }
+  .capturas a:first-child { grid-column: auto; }
+  .capturas img { aspect-ratio: 13/6; }
   @media (max-width: 600px) { .mosaico { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { .minis button { transition: none; } }
 
@@ -129,7 +133,7 @@
 
   <section>
     <div class="mosaico">
-      <a href="img/t-origen-reina.webp"><img src="img/t-origen-reina.webp" alt="Zix frente a la Reina Vórax en Origen" loading="lazy"></a>
+      <a href="img/t-zhorum-reina.webp"><img src="img/t-zhorum-reina.webp" alt="Zix frente a la Reina Vórax en Zhorum" loading="lazy"></a>
       <a href="img/t-ferrox-enjambre.webp"><img src="img/t-ferrox-enjambre.webp" alt="El enjambre llega a Ferrox" loading="lazy"></a>
       <a href="img/t-magmora-explosion.webp"><img src="img/t-magmora-explosion.webp" alt="Zix entre explosiones en Magmora" loading="lazy"></a>
       <a href="img/t-crionix-patinadora.webp"><img src="img/t-crionix-patinadora.webp" alt="Una Patinadora embiste en Crionix" loading="lazy"></a>
@@ -138,10 +142,20 @@
   </section>
 
   <section>
+    <h2>Así se juega</h2>
+    <div class="mosaico capturas">
+      <a href="img/juego-ferrox.webp"><img src="img/juego-ferrox.webp" alt="Disparando a las moscas en Ferrox" loading="lazy"></a>
+      <a href="img/juego-crionix.webp"><img src="img/juego-crionix.webp" alt="Una Patinadora marca su embestida en Crionix" loading="lazy"></a>
+      <a href="img/juego-chataris.webp"><img src="img/juego-chataris.webp" alt="La Pelotera empuja su bola en Chataris" loading="lazy"></a>
+      <a href="img/juego-opsira.webp"><img src="img/juego-opsira.webp" alt="La Glotona entre el enjambre en Opsira" loading="lazy"></a>
+    </div>
+  </section>
+
+  <section>
     <h2>8 planetas, 8 peligros</h2>
     <p class="sub">Cada uno con su clima, y el clima también ayuda a las moscas.</p>
     <ul class="planetas">
-      <li>Ferrox</li><li>Crionix</li><li>Magmora</li><li>Chataris</li><li>Opsira</li><li>Micelia</li><li>Cristalia</li><li>Origen</li>
+      <li>Ferrox</li><li>Crionix</li><li>Magmora</li><li>Chataris</li><li>Opsira</li><li>Micelia</li><li>Cristalia</li><li>Zhorum</li>
     </ul>
     <div class="mosaico" style="margin-top:20px">
       <a href="img/t-ferrox-casa.webp"><img src="img/t-ferrox-casa.webp" alt="Las moscas atacan la casa de Zix" loading="lazy"></a>
