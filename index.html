@@ -51,8 +51,9 @@
     color: var(--verde); border: 1px solid rgba(125,255,60,.35); background: rgba(125,255,60,.1);
     padding: 5px 14px; border-radius: 99px; margin-bottom: 18px;
   }
-  h1 { font-size: clamp(2.3rem, 8vw, 4.2rem); line-height: 1; letter-spacing: -.03em; margin: 0 0 16px; }
-  h1 span { color: var(--verde); }
+  /* El logo va como imagen: su tipografía (Arial Black) no existe en los celulares. */
+  h1 { margin: 0 0 18px; }
+  h1 img { display: block; width: min(400px, 74vw); height: auto; margin: 0 auto; }
   .intro { color: var(--suave); font-size: clamp(1rem, 2.4vw, 1.2rem); max-width: 34ch; margin: 0 auto 26px; }
   .boton {
     display: inline-block; text-decoration: none; font-weight: 800; font-size: 1rem;
@@ -112,7 +113,7 @@
 <main>
   <div class="hero">
     <span class="estado">Android · en pruebas</span>
-    <h1>Las moscas <span>deben morir</span></h1>
+    <h1><img src="img/logo.webp" alt="Flies Must Die" width="820" height="740"></h1>
     <p class="intro">Eres un alien harto de las moscas mutantes. Dispara y sobrevive en 8 planetas.</p>
     <a class="boton" href="testers.html">Quiero probarlo</a>
     <span class="nota">Gratis. Se juega sin conexión.</span>
@@ -170,8 +171,7 @@
   var movil = innerWidth < 700;
   var medios = [
     { v: movil ? 'video/trailer-movil.mp4' : 'video/trailer.mp4', p: 'img/portada.jpg', t: 'Tráiler' },
-    { v: 'video/corriendo.mp4', p: 'img/p-corriendo.jpg', t: 'Jugabilidad: corriendo' },
-    { v: 'video/combate.mp4', p: 'img/p-combate.jpg', t: 'Jugabilidad: combate' }
+    { v: 'video/corriendo.mp4', p: 'img/p-corriendo.jpg', t: 'Jugabilidad' }
   ];
   var vid = document.getElementById('vid'), foto = document.getElementById('foto'), minis = document.getElementById('minis');
   function ver(n, tocar) {
