@@ -121,7 +121,7 @@
 
   <div class="visor">
     <div class="escenario" id="escenario">
-      <video id="vid" controls playsinline preload="none" poster="img/portada.jpg"></video>
+      <video id="vid" controls playsinline preload="none" poster="img/portada-trailer.jpg"></video>
       <img id="foto" alt="" hidden>
     </div>
     <div class="minis" id="minis"></div>
@@ -129,11 +129,11 @@
 
   <section>
     <div class="mosaico">
-      <a href="img/5-origen-reina.webp"><img src="img/5-origen-reina.webp" alt="La Reina Mosca en Origen" loading="lazy"></a>
-      <a href="img/1-ferrox-disparo.webp"><img src="img/1-ferrox-disparo.webp" alt="Disparo en Ferrox" loading="lazy"></a>
-      <a href="img/3-magmora-explosion.webp"><img src="img/3-magmora-explosion.webp" alt="Explosión en Magmora" loading="lazy"></a>
-      <a href="img/2-crionix-golpe.webp"><img src="img/2-crionix-golpe.webp" alt="Golpe en Crionix" loading="lazy"></a>
-      <a href="img/4-cristalia-escudos.webp"><img src="img/4-cristalia-escudos.webp" alt="Escudos en Cristalia" loading="lazy"></a>
+      <a href="img/t-origen-reina.webp"><img src="img/t-origen-reina.webp" alt="Zix frente a la Reina Vórax en Origen" loading="lazy"></a>
+      <a href="img/t-ferrox-enjambre.webp"><img src="img/t-ferrox-enjambre.webp" alt="El enjambre llega a Ferrox" loading="lazy"></a>
+      <a href="img/t-magmora-explosion.webp"><img src="img/t-magmora-explosion.webp" alt="Zix entre explosiones en Magmora" loading="lazy"></a>
+      <a href="img/t-crionix-patinadora.webp"><img src="img/t-crionix-patinadora.webp" alt="Una Patinadora embiste en Crionix" loading="lazy"></a>
+      <a href="img/t-cristalia-disparo.webp"><img src="img/t-cristalia-disparo.webp" alt="Zix corre y dispara en Cristalia" loading="lazy"></a>
     </div>
   </section>
 
@@ -144,11 +144,11 @@
       <li>Ferrox</li><li>Crionix</li><li>Magmora</li><li>Chataris</li><li>Opsira</li><li>Micelia</li><li>Cristalia</li><li>Origen</li>
     </ul>
     <div class="mosaico" style="margin-top:20px">
-      <a href="img/6-micelia-zix.webp"><img src="img/6-micelia-zix.webp" alt="Zix en Micelia" loading="lazy"></a>
-      <a href="img/cap-1_ferrox.webp"><img src="img/cap-1_ferrox.webp" alt="Captura en Ferrox" loading="lazy"></a>
-      <a href="img/cap-3_chataris.webp"><img src="img/cap-3_chataris.webp" alt="Captura en Chataris" loading="lazy"></a>
-      <a href="img/cap-2_tormenta.webp"><img src="img/cap-2_tormenta.webp" alt="Captura en la tormenta" loading="lazy"></a>
-      <a href="img/cap-4_opsira.webp"><img src="img/cap-4_opsira.webp" alt="Captura en Opsira" loading="lazy"></a>
+      <a href="img/t-ferrox-casa.webp"><img src="img/t-ferrox-casa.webp" alt="Las moscas atacan la casa de Zix" loading="lazy"></a>
+      <a href="img/t-chataris-pelotera.webp"><img src="img/t-chataris-pelotera.webp" alt="La Pelotera y su bola en Chataris" loading="lazy"></a>
+      <a href="img/t-opsira-glotona.webp"><img src="img/t-opsira-glotona.webp" alt="La Glotona en Opsira" loading="lazy"></a>
+      <a href="img/t-micelia-rodeado.webp"><img src="img/t-micelia-rodeado.webp" alt="Zix rodeado en Micelia" loading="lazy"></a>
+      <a href="img/t-reina-cerca.webp"><img src="img/t-reina-cerca.webp" alt="La Reina Vórax de cerca" loading="lazy"></a>
     </div>
   </section>
 
@@ -170,7 +170,7 @@
   // v: video (se elige la versión ligera en celular), i: imagen. p: miniatura.
   var movil = innerWidth < 700;
   var medios = [
-    { v: movil ? 'video/trailer-movil.mp4' : 'video/trailer.mp4', p: 'img/portada.jpg', t: 'Tráiler' },
+    { v: movil ? 'video/trailer-movil.mp4' : 'video/trailer.mp4', p: 'img/portada-trailer.jpg', t: 'Tráiler' },
     { v: 'video/corriendo.mp4', p: 'img/p-corriendo.jpg', t: 'Jugabilidad' }
   ];
   var vid = document.getElementById('vid'), foto = document.getElementById('foto'), minis = document.getElementById('minis');
