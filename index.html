@@ -105,7 +105,10 @@
     transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .7s, filter .7s; will-change: transform; -webkit-tap-highlight-color: transparent;
   }
   .tarjeta img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
-  .tarjeta.juego img { object-fit: contain; } /* capturas del celular: sin cortar los controles */
+  /* Gameplay: capturas del celular (2340x1080), a su proporción para no cortar los controles */
+  .carrusel.juego { --w: min(680px, 80vw); }
+  .carrusel.juego .escena3d { height: calc(var(--w) * 1080 / 2340 + 34px); }
+  .carrusel.juego .tarjeta { aspect-ratio: 2340/1080; }
   .escena3d.arrastrando .tarjeta { transition: none; }
   .leyenda { text-align: center; min-height: 26px; color: var(--suave); font-size: .95rem; margin-top: 4px; }
   .puntos { display: flex; justify-content: center; gap: 2px; }
@@ -149,7 +152,7 @@
     <h2>Gameplay</h2>
     <p class="sub">8 planetas, 8 peligros. Cada uno con su clima, y el clima también ayuda a las moscas.</p>
     <div class="tabs" id="tabs" role="tablist" aria-label="Planetas"></div>
-    <div class="carrusel" id="carPlaneta" aria-roledescription="carrusel" aria-label="Capturas del planeta"></div>
+    <div class="carrusel juego" id="carPlaneta" aria-roledescription="carrusel" aria-label="Capturas del planeta"></div>
   </section>
 
   <section>
@@ -246,15 +249,16 @@
   }
 
   // Gameplay: una pestaña por planeta. juego: captura del celular con controles.
+  // Gameplay: una pestaña por planeta, capturas del celular con controles.
   var planetas = [
-    ['Ferrox', [{ src: 'img/juego-ferrox.webp', alt: 'Disparando a las moscas en Ferrox', juego: 1 }, { src: 'img/p-ferrox-1.webp', alt: 'El enjambre llega a la casa de Zix' }, { src: 'img/p-ferrox-2.webp', alt: 'Una mosca gigante le cae encima' }, { src: 'img/p-ferrox-3.webp', alt: 'Zix frente a su casa' }]],
-    ['Crionix', [{ src: 'img/juego-crionix.webp', alt: 'Una Patinadora marca su embestida', juego: 1 }, { src: 'img/p-crionix-1.webp', alt: 'La Patinadora embiste sobre el hielo' }, { src: 'img/p-crionix-2.webp', alt: 'Moscas entre la nieve' }, { src: 'img/p-crionix-3.webp', alt: 'Una mosca de cerca en Crionix' }]],
-    ['Magmora', [{ src: 'img/p-magmora-1.webp', alt: 'Zix entre explosiones' }, { src: 'img/p-magmora-2.webp', alt: 'Una granada al grupo' }, { src: 'img/p-magmora-3.webp', alt: 'Moscas sobre la lava' }]],
-    ['Chataris', [{ src: 'img/juego-chataris.webp', alt: 'La Pelotera empuja su bola', juego: 1 }, { src: 'img/p-chataris-1.webp', alt: 'La Pelotera carga su bola' }, { src: 'img/p-chataris-2.webp', alt: 'La bola de chatarra de cerca' }, { src: 'img/p-chataris-3.webp', alt: 'Chatarra volando' }]],
-    ['Opsira', [{ src: 'img/juego-opsira.webp', alt: 'La Glotona entre el enjambre', juego: 1 }, { src: 'img/p-opsira-1.webp', alt: 'Zix le dispara a la Glotona' }, { src: 'img/p-opsira-2.webp', alt: 'Disparo hacia la cámara' }, { src: 'img/p-opsira-3.webp', alt: 'La Glotona va por la fruta' }]],
-    ['Micelia', [{ src: 'img/p-micelia-1.webp', alt: 'Micelia de noche' }, { src: 'img/p-micelia-2.webp', alt: 'Zix rodeado desde arriba' }, { src: 'img/p-micelia-3.webp', alt: 'El enjambre brilla entre hongos' }]],
-    ['Cristalia', [{ src: 'img/p-cristalia-1.webp', alt: 'La Sobrecarga: copias de Zix' }, { src: 'img/p-cristalia-2.webp', alt: 'Las copias disparan a la vez' }, { src: 'img/p-cristalia-3.webp', alt: 'Zix corre y dispara entre cristales' }]],
-    ['Zhorum', [{ src: 'img/p-zhorum-1.webp', alt: 'La Reina Vórax' }, { src: 'img/p-zhorum-2.webp', alt: 'Zix le dispara a la Reina' }, { src: 'img/p-zhorum-3.webp', alt: 'La Reina suelta a sus crías' }]]
+    ['Ferrox', [{ src: 'img/g-ferrox-1.webp', alt: 'Zix contra el enjambre en el desierto' }, { src: 'img/g-ferrox-2.webp', alt: 'Disparando entre las rocas' }, { src: 'img/g-ferrox-3.webp', alt: 'La Sobrecarga: copias de Zix' }]],
+    ['Crionix', [{ src: 'img/g-crionix-1.webp', alt: 'Las Patinadoras en la nieve' }, { src: 'img/g-crionix-2.webp', alt: 'Disparando en plena nevada' }, { src: 'img/g-crionix-3.webp', alt: 'La Sobrecarga sobre el hielo' }]],
+    ['Magmora', [{ src: 'img/g-magmora-1.webp', alt: 'Moscas entre la lava' }, { src: 'img/g-magmora-2.webp', alt: 'Una Bombardera al fondo, junto al volcán' }, { src: 'img/g-magmora-3.webp', alt: 'La Sobrecarga entre la lava' }]],
+    ['Chataris', [{ src: 'img/g-chataris-1.webp', alt: 'La Pelotera y su bola de chatarra' }, { src: 'img/g-chataris-2.webp', alt: 'Gas tóxico entre la chatarra' }, { src: 'img/g-chataris-3.webp', alt: 'La Sobrecarga en el depósito' }]],
+    ['Opsira', [{ src: 'img/g-opsira-1.webp', alt: 'La Glotona va por la fruta' }, { src: 'img/g-opsira-2.webp', alt: 'Disparando entre las frutas' }, { src: 'img/g-opsira-3.webp', alt: 'La Sobrecarga en Opsira' }]],
+    ['Micelia', [{ src: 'img/g-micelia-1.webp', alt: 'Las esporas brillan de noche' }, { src: 'img/g-micelia-2.webp', alt: 'Disparando entre hongos' }, { src: 'img/g-micelia-3.webp', alt: 'La Sobrecarga en Micelia' }]],
+    ['Cristalia', [{ src: 'img/g-cristalia-1.webp', alt: 'Disparando entre cristales' }, { src: 'img/g-cristalia-2.webp', alt: 'El enjambre en Cristalia' }, { src: 'img/g-cristalia-3.webp', alt: 'La Sobrecarga en Cristalia' }]],
+    ['Zhorum', [{ src: 'img/g-zhorum-1.webp', alt: 'Las crías de la Reina' }, { src: 'img/g-zhorum-2.webp', alt: 'Disparando en Zhorum' }, { src: 'img/g-zhorum-3.webp', alt: 'La Sobrecarga en Zhorum' }]]
   ];
   var tabs = document.getElementById('tabs'), carPlaneta = document.getElementById('carPlaneta'), parar = null;
   function planeta(k) {
