@@ -85,20 +85,34 @@
   }
   @media (max-width: 600px) { .minis button { width: 104px; } }
 
-  /* Mosaico: la primera imagen a todo el ancho, el resto de dos en dos. */
-  .mosaico { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
-  .mosaico a { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--borde); }
-  .mosaico a:first-child { grid-column: 1 / -1; }
-  .mosaico img { width: 100%; height: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
-  /* Capturas del celular: todas iguales y a su proporción, para no cortar los controles. */
-  .capturas { margin-top: 16px; }
-  .capturas a:first-child { grid-column: auto; }
-  .capturas img { aspect-ratio: 13/6; }
-  @media (max-width: 600px) { .mosaico { grid-template-columns: 1fr; } }
-  @media (prefers-reduced-motion: reduce) { .minis button { transition: none; } }
+  /* Pestañas de planeta */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+  .tabs button {
+    font: inherit; font-weight: 700; font-size: .92rem; cursor: pointer; padding: 6px 14px; border-radius: 99px;
+    color: var(--suave); background: rgba(255,255,255,.04); border: 1px solid var(--borde); transition: color .2s, background .2s, border-color .2s;
+  }
+  .tabs button:hover { color: var(--texto); }
+  .tabs button[aria-selected="true"] { color: var(--verde); border-color: rgba(125,255,60,.45); background: rgba(125,255,60,.1); }
 
-  .planetas { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .planetas li { border: 1px solid rgba(125,255,60,.35); background: rgba(125,255,60,.08); color: var(--verde); font-weight: 700; font-size: .92rem; padding: 6px 14px; border-radius: 99px; }
+  /* Carrusel 3D como el de Opsira: las tarjetas giran alrededor de la del centro; se mueve solo y con el dedo. */
+  .carrusel { --w: min(600px, 74vw); user-select: none; -webkit-user-select: none; margin-top: 10px; }
+  .escena3d { position: relative; height: calc(var(--w) * 9 / 16 + 34px); perspective: 1200px; touch-action: pan-y; cursor: grab; overflow: hidden; }
+  .escena3d:active { cursor: grabbing; }
+  .pista { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .tarjeta {
+    position: absolute; left: 50%; top: 14px; width: var(--w); margin-left: calc(var(--w) / -2); aspect-ratio: 16/9;
+    border-radius: 14px; overflow: hidden; border: 1px solid var(--borde); background: #000; box-shadow: 0 22px 40px rgba(0,0,0,.55);
+    transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .7s, filter .7s; will-change: transform; -webkit-tap-highlight-color: transparent;
+  }
+  .tarjeta img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .tarjeta.juego img { object-fit: contain; } /* capturas del celular: sin cortar los controles */
+  .escena3d.arrastrando .tarjeta { transition: none; }
+  .leyenda { text-align: center; min-height: 26px; color: var(--suave); font-size: .95rem; margin-top: 4px; }
+  .puntos { display: flex; justify-content: center; gap: 2px; }
+  .puntos button { width: 26px; height: 26px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; }
+  .puntos button::after { content: ""; width: 8px; height: 8px; border-radius: 99px; background: #4b5a41; transition: .3s; }
+  .puntos button[aria-current="true"]::after { width: 22px; background: var(--verde); }
+  @media (prefers-reduced-motion: reduce) { .tarjeta { transition: none; } }
 
   .cierre { text-align: center; }
   footer { margin-top: 56px; padding-bottom: 40px; color: var(--suave); font-size: .85rem; text-align: center; }
@@ -132,38 +146,15 @@
   </div>
 
   <section>
-    <div class="mosaico">
-      <a href="img/t-zhorum-reina.webp"><img src="img/t-zhorum-reina.webp" alt="Zix frente a la Reina Vórax en Zhorum" loading="lazy"></a>
-      <a href="img/t-ferrox-enjambre.webp"><img src="img/t-ferrox-enjambre.webp" alt="El enjambre llega a Ferrox" loading="lazy"></a>
-      <a href="img/t-magmora-explosion.webp"><img src="img/t-magmora-explosion.webp" alt="Zix entre explosiones en Magmora" loading="lazy"></a>
-      <a href="img/t-crionix-patinadora.webp"><img src="img/t-crionix-patinadora.webp" alt="Una Patinadora embiste en Crionix" loading="lazy"></a>
-      <a href="img/t-cristalia-disparo.webp"><img src="img/t-cristalia-disparo.webp" alt="Zix corre y dispara en Cristalia" loading="lazy"></a>
-    </div>
+    <h2>Gameplay</h2>
+    <p class="sub">8 planetas, 8 peligros. Cada uno con su clima, y el clima también ayuda a las moscas.</p>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Planetas"></div>
+    <div class="carrusel" id="carPlaneta" aria-roledescription="carrusel" aria-label="Capturas del planeta"></div>
   </section>
 
   <section>
-    <h2>Así se juega</h2>
-    <div class="mosaico capturas">
-      <a href="img/juego-ferrox.webp"><img src="img/juego-ferrox.webp" alt="Disparando a las moscas en Ferrox" loading="lazy"></a>
-      <a href="img/juego-crionix.webp"><img src="img/juego-crionix.webp" alt="Una Patinadora marca su embestida en Crionix" loading="lazy"></a>
-      <a href="img/juego-chataris.webp"><img src="img/juego-chataris.webp" alt="La Pelotera empuja su bola en Chataris" loading="lazy"></a>
-      <a href="img/juego-opsira.webp"><img src="img/juego-opsira.webp" alt="La Glotona entre el enjambre en Opsira" loading="lazy"></a>
-    </div>
-  </section>
-
-  <section>
-    <h2>8 planetas, 8 peligros</h2>
-    <p class="sub">Cada uno con su clima, y el clima también ayuda a las moscas.</p>
-    <ul class="planetas">
-      <li>Ferrox</li><li>Crionix</li><li>Magmora</li><li>Chataris</li><li>Opsira</li><li>Micelia</li><li>Cristalia</li><li>Zhorum</li>
-    </ul>
-    <div class="mosaico" style="margin-top:20px">
-      <a href="img/t-ferrox-casa.webp"><img src="img/t-ferrox-casa.webp" alt="Las moscas atacan la casa de Zix" loading="lazy"></a>
-      <a href="img/t-chataris-pelotera.webp"><img src="img/t-chataris-pelotera.webp" alt="La Pelotera y su bola en Chataris" loading="lazy"></a>
-      <a href="img/t-opsira-glotona.webp"><img src="img/t-opsira-glotona.webp" alt="La Glotona en Opsira" loading="lazy"></a>
-      <a href="img/t-micelia-rodeado.webp"><img src="img/t-micelia-rodeado.webp" alt="Zix rodeado en Micelia" loading="lazy"></a>
-      <a href="img/t-reina-cerca.webp"><img src="img/t-reina-cerca.webp" alt="La Reina Vórax de cerca" loading="lazy"></a>
-    </div>
+    <h2>Galería</h2>
+    <div class="carrusel" id="carGaleria" aria-roledescription="carrusel" aria-label="Galería de Flies Must Die"></div>
   </section>
 
   <section class="cierre">
@@ -209,6 +200,92 @@
     minis.appendChild(b);
   });
   ver(0, false);
+
+  // ---------- Carruseles 3D ----------
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function carrusel(caja, fotos) {
+    caja.innerHTML = '<div class="escena3d"><div class="pista"></div></div><div class="leyenda"></div><div class="puntos"></div>';
+    var escena = caja.firstChild, pista = escena.firstChild, leyenda = caja.children[1], puntos = caja.children[2];
+    var n = fotos.length, actual = 0, arrastre = 0, tarjetas = [], reloj, x0 = null;
+    fotos.forEach(function (f, i) {
+      var t = document.createElement('div');
+      t.className = 'tarjeta' + (f.juego ? ' juego' : '');
+      t.innerHTML = '<img src="' + f.src + '" alt="' + f.alt + '" loading="' + (i < 3 ? 'eager' : 'lazy') + '">';
+      t.addEventListener('click', function () { if (Math.abs(arrastre) < 6) ir(i); });
+      pista.appendChild(t); tarjetas.push(t);
+      var b = document.createElement('button');
+      b.setAttribute('aria-label', f.alt);
+      b.addEventListener('click', function () { ir(i); });
+      puntos.appendChild(b);
+    });
+    function paso() { return tarjetas[0].offsetWidth * 0.62; }
+    function delta(i, extra) { var d = i - actual - extra; while (d > n / 2) d -= n; while (d < -n / 2) d += n; return d; }
+    function pintar(extra) {
+      extra = extra || 0; var p = paso();
+      tarjetas.forEach(function (t, i) {
+        var d = delta(i, extra), a = Math.abs(d);
+        t.style.transform = 'translateX(' + (d * p) + 'px) translateZ(' + (-a * 160) + 'px) rotateY(' + Math.max(-40, Math.min(40, -d * 30)) + 'deg) scale(' + (1 - 0.25 * Math.min(a, 1)) + ')';
+        t.style.opacity = a > 2.4 ? 0 : 1 - a * 0.25;
+        t.style.filter = 'brightness(' + (1 - Math.min(a, 2) * 0.28) + ')';
+        t.style.zIndex = 10 - Math.round(a);
+      });
+      leyenda.textContent = fotos[actual].alt;
+      [].forEach.call(puntos.children, function (b, i) { b.setAttribute('aria-current', i === actual); });
+    }
+    function ir(i) { actual = (i + n) % n; pintar(); reiniciar(); }
+    function reiniciar() { clearInterval(reloj); if (!quieto && n > 1) reloj = setInterval(function () { if (!document.hidden) ir(actual + 1); }, 3600); }
+    escena.addEventListener('pointerdown', function (e) { x0 = e.clientX; arrastre = 0; escena.classList.add('arrastrando'); clearInterval(reloj); });
+    window.addEventListener('pointermove', function (e) { if (x0 === null) return; arrastre = e.clientX - x0; pintar(-arrastre / paso()); });
+    window.addEventListener('pointerup', function () {
+      if (x0 === null) return;
+      escena.classList.remove('arrastrando'); ir(actual + Math.round(-arrastre / paso())); x0 = null; arrastre = 0;
+    });
+    window.addEventListener('resize', function () { pintar(); });
+    pintar(); reiniciar();
+    return function () { clearInterval(reloj); };
+  }
+
+  // Gameplay: una pestaña por planeta. juego: captura del celular con controles.
+  var planetas = [
+    ['Ferrox', [{ src: 'img/juego-ferrox.webp', alt: 'Disparando a las moscas en Ferrox', juego: 1 }, { src: 'img/p-ferrox-1.webp', alt: 'El enjambre llega a la casa de Zix' }, { src: 'img/p-ferrox-2.webp', alt: 'Una mosca gigante le cae encima' }, { src: 'img/p-ferrox-3.webp', alt: 'Zix frente a su casa' }]],
+    ['Crionix', [{ src: 'img/juego-crionix.webp', alt: 'Una Patinadora marca su embestida', juego: 1 }, { src: 'img/p-crionix-1.webp', alt: 'La Patinadora embiste sobre el hielo' }, { src: 'img/p-crionix-2.webp', alt: 'Moscas entre la nieve' }, { src: 'img/p-crionix-3.webp', alt: 'Una mosca de cerca en Crionix' }]],
+    ['Magmora', [{ src: 'img/p-magmora-1.webp', alt: 'Zix entre explosiones' }, { src: 'img/p-magmora-2.webp', alt: 'Una granada al grupo' }, { src: 'img/p-magmora-3.webp', alt: 'Moscas sobre la lava' }]],
+    ['Chataris', [{ src: 'img/juego-chataris.webp', alt: 'La Pelotera empuja su bola', juego: 1 }, { src: 'img/p-chataris-1.webp', alt: 'La Pelotera carga su bola' }, { src: 'img/p-chataris-2.webp', alt: 'La bola de chatarra de cerca' }, { src: 'img/p-chataris-3.webp', alt: 'Chatarra volando' }]],
+    ['Opsira', [{ src: 'img/juego-opsira.webp', alt: 'La Glotona entre el enjambre', juego: 1 }, { src: 'img/p-opsira-1.webp', alt: 'Zix le dispara a la Glotona' }, { src: 'img/p-opsira-2.webp', alt: 'Disparo hacia la cámara' }, { src: 'img/p-opsira-3.webp', alt: 'La Glotona va por la fruta' }]],
+    ['Micelia', [{ src: 'img/p-micelia-1.webp', alt: 'Micelia de noche' }, { src: 'img/p-micelia-2.webp', alt: 'Zix rodeado desde arriba' }, { src: 'img/p-micelia-3.webp', alt: 'El enjambre brilla entre hongos' }]],
+    ['Cristalia', [{ src: 'img/p-cristalia-1.webp', alt: 'La Sobrecarga: copias de Zix' }, { src: 'img/p-cristalia-2.webp', alt: 'Las copias disparan a la vez' }, { src: 'img/p-cristalia-3.webp', alt: 'Zix corre y dispara entre cristales' }]],
+    ['Zhorum', [{ src: 'img/p-zhorum-1.webp', alt: 'La Reina Vórax' }, { src: 'img/p-zhorum-2.webp', alt: 'Zix le dispara a la Reina' }, { src: 'img/p-zhorum-3.webp', alt: 'La Reina suelta a sus crías' }]]
+  ];
+  var tabs = document.getElementById('tabs'), carPlaneta = document.getElementById('carPlaneta'), parar = null;
+  function planeta(k) {
+    if (parar) parar();
+    [].forEach.call(tabs.children, function (b, i) { b.setAttribute('aria-selected', i === k); b.tabIndex = i === k ? 0 : -1; });
+    parar = carrusel(carPlaneta, planetas[k][1]);
+  }
+  planetas.forEach(function (p, k) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = p[0];
+    b.addEventListener('click', function () { planeta(k); });
+    b.addEventListener('keydown', function (e) {
+      var m = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (m) { var j = (k + m + planetas.length) % planetas.length; planeta(j); tabs.children[j].focus(); }
+    });
+    tabs.appendChild(b);
+  });
+  planeta(0);
+
+  carrusel(document.getElementById('carGaleria'), [
+    { src: 'img/t-zhorum-reina.webp', alt: 'Zix frente a la Reina Vórax en Zhorum' },
+    { src: 'img/t-ferrox-enjambre.webp', alt: 'El enjambre llega a Ferrox' },
+    { src: 'img/t-magmora-explosion.webp', alt: 'Zix entre explosiones en Magmora' },
+    { src: 'img/t-crionix-patinadora.webp', alt: 'Una Patinadora embiste en Crionix' },
+    { src: 'img/t-cristalia-disparo.webp', alt: 'Zix corre y dispara en Cristalia' },
+    { src: 'img/t-ferrox-casa.webp', alt: 'Las moscas atacan la casa de Zix' },
+    { src: 'img/t-chataris-pelotera.webp', alt: 'La Pelotera y su bola en Chataris' },
+    { src: 'img/t-opsira-glotona.webp', alt: 'La Glotona en Opsira' },
+    { src: 'img/t-micelia-rodeado.webp', alt: 'Zix rodeado en Micelia' },
+    { src: 'img/t-reina-cerca.webp', alt: 'La Reina Vórax de cerca' }
+  ]);
 
 </script>
 </body>
