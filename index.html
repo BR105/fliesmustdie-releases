@@ -94,6 +94,10 @@
   .tabs button:hover { color: var(--texto); }
   .tabs button[aria-selected="true"] { color: var(--verde); border-color: rgba(125,255,60,.45); background: rgba(125,255,60,.1); }
 
+  /* Galería en cuadrícula (no carrusel: el de Gameplay ya va justo arriba) */
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 10px; margin-top: 14px; }
+  .rejilla img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; display: block; }
+
   /* Carrusel 3D como el de Opsira: las tarjetas giran alrededor de la del centro; se mueve solo y con el dedo. */
   .carrusel { --w: min(600px, 74vw); user-select: none; -webkit-user-select: none; margin-top: 10px; }
   .escena3d { position: relative; height: calc(var(--w) * 9 / 16 + 34px); perspective: 1200px; touch-action: pan-y; cursor: grab; overflow: hidden; }
@@ -157,7 +161,7 @@
 
   <section>
     <h2>Galería</h2>
-    <div class="carrusel" id="carGaleria" aria-roledescription="carrusel" aria-label="Galería de Flies Must Die"></div>
+    <div class="rejilla" id="galeria"></div>
   </section>
 
   <section class="cierre">
@@ -279,18 +283,24 @@
   });
   planeta(0);
 
-  carrusel(document.getElementById('carGaleria'), [
-    { src: 'img/t-zhorum-reina.webp', alt: 'Zix frente a la Reina Vórax en Zhorum' },
-    { src: 'img/t-ferrox-enjambre.webp', alt: 'El enjambre llega a Ferrox' },
-    { src: 'img/t-magmora-explosion.webp', alt: 'Zix entre explosiones en Magmora' },
-    { src: 'img/t-crionix-patinadora.webp', alt: 'Una Patinadora embiste en Crionix' },
-    { src: 'img/t-cristalia-disparo.webp', alt: 'Zix corre y dispara en Cristalia' },
-    { src: 'img/t-ferrox-casa.webp', alt: 'Las moscas atacan la casa de Zix' },
-    { src: 'img/t-chataris-pelotera.webp', alt: 'La Pelotera y su bola en Chataris' },
-    { src: 'img/t-opsira-glotona.webp', alt: 'La Glotona en Opsira' },
-    { src: 'img/t-micelia-rodeado.webp', alt: 'Zix rodeado en Micelia' },
-    { src: 'img/t-reina-cerca.webp', alt: 'La Reina Vórax de cerca' }
-  ]);
+  // Galería: cuadros del tráiler épico (dic-2026), con la cara nueva de Zix
+  [
+    ['t-ferrox-enjambre', 'Zix dispara al enjambre en Ferrox'],
+    ['t-magmora-explosion', 'Una granada explota en Magmora'],
+    ['t-magmora-salto', 'Zix salta sobre la lava en Magmora'],
+    ['t-crionix-patinadora', 'Una Patinadora en Crionix'],
+    ['t-chataris-pelotera', 'La Pelotera y su bola en Chataris'],
+    ['t-chataris-explosion', 'Explosiones en Chataris'],
+    ['t-opsira-glotona', 'Zix contra la oleada en Opsira'],
+    ['t-micelia-rodeado', 'El hongo alucinógeno de Micelia'],
+    ['t-cristalia-disparo', 'Una granada en Cristalia'],
+    ['t-ferrox-sobrecarga', 'La Sobrecarga: Zix y sus copias'],
+    ['t-zhorum-reina', 'La Reina Vórax'],
+    ['t-reina-cerca', 'Zix le dispara a la Reina Vórax']
+  ].forEach(function (f) {
+    var i = document.createElement('img'); i.src = 'img/' + f[0] + '.webp'; i.alt = f[1]; i.loading = 'lazy'; i.width = 1600; i.height = 900;
+    document.getElementById('galeria').appendChild(i);
+  });
 
 </script>
 </body>
