@@ -334,7 +334,7 @@
 </script>
 <script>
   // ---------- Capa interactiva ----------
-  var calma = matchMedia('(prefers-reduced-motion: reduce)').matches, ahorro = navigator.connection && navigator.connection.saveData;
+  var calma = matchMedia('(prefers-reduced-motion: reduce)').matches, c = navigator.connection, ahorro = c && (c.saveData || /2g|3g/.test(c.effectiveType || ''));
   // Video de fondo: solo si no piden menos movimiento ni ahorro de datos
   if (!calma && !ahorro) {
     var v = document.createElement('video');
