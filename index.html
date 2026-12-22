@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flies Must Die — juego de disparos para Android</title>
+<meta name="claude:search" content="Página del juego Flies Must Die para Android: portada con video del juego, tráilers, carrusel de capturas por planeta, bestiario de moscas y galería. Diseño oscuro con verde neón, estilo página de videojuego.">
 <meta name="description" content="Eres un alien harto de las moscas mutantes. Dispara y sobrevive en 8 planetas. Juego para Android, en pruebas.">
 <link rel="canonical" href="https://br105.github.io/fliesmustdie-releases/">
 <meta property="og:type" content="website">
@@ -15,161 +16,189 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#12240A">
 <link rel="icon" href="img/icono.webp">
+<link rel="preload" as="image" href="img/fondo.jpg">
 <style>
-  /* Misma paleta que testers.html: el verde del juego sobre el calor de su portada. */
-  :root {
-    color-scheme: dark;
-    --fondo: #12240A; --texto: #f3f7ee; --suave: #b3c3a6;
-    --tarjeta: rgba(255,255,255,.05); --borde: rgba(255,255,255,.1);
-    --verde: #7DFF3C; --naranja: #FF8A1F; --vino: #5C1010;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100vh; color: var(--texto); background: var(--fondo);
-    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: hidden;
-  }
-  body::before {
-    content: ""; position: fixed; inset: -10% -20% auto; height: 90vh; z-index: -1; filter: blur(80px); opacity: .5;
-    background: radial-gradient(60% 55% at 50% 12%, var(--naranja), transparent 72%),
-                radial-gradient(70% 50% at 50% 48%, var(--vino), transparent 75%);
-  }
-  a { color: var(--verde); }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; border-radius: 8px; }
-  main, header, footer { max-width: 940px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+  :root{color-scheme:dark;--fondo:#070b07;--texto:#f2f5ee;--suave:#a9b5a0;--verde:#7DFF3C;--naranja:#FF8A1F;--borde:rgba(255,255,255,.09);--acento:#7DFF3C}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:hidden}
+  main{overflow-x:clip}
+  body{margin:0;color:var(--texto);background:var(--fondo);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+  a{color:var(--verde)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--verde);outline-offset:3px;border-radius:8px}
+  .ancho{max-width:1080px;margin:0 auto;padding:0 20px}
 
-  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 22px; }
-  .cabeza { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
-  .cabeza img { width: 52px; height: 52px; border-radius: 13px; }
-  .nombre { font-weight: 800; font-size: 1.2rem; line-height: 1.2; }
-  .nombre small { display: block; font-weight: 500; font-size: .78rem; color: var(--suave); }
-  .estudio { font-size: .9rem; color: var(--suave); text-decoration: none; white-space: nowrap; }
-  .estudio:hover { color: var(--texto); }
+  /* Barra fija que se oscurece al bajar */
+  .barra{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;transition:background .4s,backdrop-filter .4s}
+  .barra.solida{background:rgba(7,11,7,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--borde)}
+  .cabeza{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:800}
+  .cabeza img{width:36px;height:36px;border-radius:9px}
+  .barra nav{display:flex;gap:6px;align-items:center}
+  .barra nav a{color:var(--suave);text-decoration:none;font-size:.9rem;padding:6px 10px;border-radius:8px}
+  .barra nav a:hover{color:var(--texto)}
+  .barra .mini-boton{color:#0d2305;background:var(--verde);font-weight:800}
+  @media(max-width:700px){.barra nav a:not(.mini-boton){display:none}}
 
-  .hero { text-align: center; padding: 44px 0 30px; }
-  .estado {
-    display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-    color: var(--verde); border: 1px solid rgba(125,255,60,.35); background: rgba(125,255,60,.1);
-    padding: 5px 14px; border-radius: 99px; margin-bottom: 18px;
-  }
-  /* El logo va como imagen: su tipografía (Arial Black) no existe en los celulares. */
-  h1 { margin: 0 0 18px; }
-  h1 img { display: block; width: min(400px, 74vw); height: auto; margin: 0 auto; }
-  .intro { color: var(--suave); font-size: clamp(1rem, 2.4vw, 1.2rem); max-width: 34ch; margin: 0 auto 26px; }
-  .boton {
-    display: inline-block; text-decoration: none; font-weight: 800; font-size: 1rem;
-    padding: 13px 24px; border-radius: 12px; background: var(--verde); color: #0d2305;
-  }
-  .boton:active { transform: translateY(1px); }
-  .nota { display: block; margin-top: 10px; font-size: .85rem; color: var(--suave); }
+  /* Portada: el juego en movimiento detrás */
+  .portada{position:relative;min-height:100svh;display:grid;place-items:end center;overflow:hidden;isolation:isolate}
+  .portada video,.portada .poster{position:absolute;inset:-6% 0 0;width:100%;height:106%;object-fit:cover;z-index:-2;will-change:transform}
+  .portada::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,11,7,.35) 0,rgba(7,11,7,.15) 35%,rgba(7,11,7,.85) 78%,var(--fondo) 100%),radial-gradient(80% 60% at 50% 40%,transparent,rgba(0,0,0,.45))}
+  .portada .caja{text-align:center;padding:0 20px 11vh}
+  .estado{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--verde);border:1px solid rgba(125,255,60,.4);background:rgba(10,20,8,.55);backdrop-filter:blur(6px);padding:5px 14px;border-radius:99px;margin-bottom:16px}
+  h1{margin:0 0 14px}
+  h1 img{display:block;width:min(430px,76vw);height:auto;margin:0 auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+  .intro{color:#dfe6d8;font-size:clamp(1.02rem,2.4vw,1.25rem);max-width:34ch;margin:0 auto 24px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  .acciones{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .boton{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;padding:13px 24px;border-radius:12px;background:var(--verde);color:#0d2305;border:0;font-size:1rem;cursor:pointer;transition:transform .2s,box-shadow .2s}
+  .boton:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(125,255,60,.25)}
+  .boton.fantasma{background:rgba(255,255,255,.08);color:var(--texto);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+  .nota{display:block;margin-top:12px;font-size:.85rem;color:var(--suave)}
+  .bajar{position:absolute;bottom:18px;left:50%;width:22px;height:34px;margin-left:-11px;border:2px solid rgba(255,255,255,.4);border-radius:12px}
+  .bajar::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#fff;animation:rueda 1.8s infinite}
+  @keyframes rueda{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
 
-  h2 { font-size: clamp(1.4rem, 4vw, 2rem); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 8px; }
-  .sub { color: var(--suave); margin: 0 0 20px; max-width: 56ch; }
-  section { margin-top: 56px; }
+  section{padding:90px 0 0}
+  .etiqueta{font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--verde);margin:0 0 10px}
+  h2{font-size:clamp(1.7rem,4.6vw,2.7rem);line-height:1.08;letter-spacing:-.025em;margin:0 0 10px}
+  .sub{color:var(--suave);margin:0 0 26px;max-width:56ch}
 
-  /* Visor tipo tienda de juegos: escenario grande y tira de miniaturas debajo. */
-  .visor { margin-top: 8px; }
-  .escenario { position: relative; aspect-ratio: 16/9; background: #000; border-radius: 14px; border: 1px solid var(--borde); overflow: hidden; }
-  .escenario img, .escenario video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
-  .escenario [hidden] { display: none; }
-  .minis { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 6px; scrollbar-width: thin; scrollbar-color: #4b5a41 transparent; }
-  .minis button {
-    position: relative; flex: none; width: 132px; aspect-ratio: 16/9; padding: 0; cursor: pointer; overflow: hidden;
-    border-radius: 9px; border: 2px solid transparent; background: #000; opacity: .6; transition: opacity .2s, border-color .2s;
-  }
-  .minis button:hover { opacity: 1; }
-  .minis button[aria-current="true"] { opacity: 1; border-color: var(--verde); }
-  .minis img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .minis .play::after {
-    content: ""; position: absolute; inset: 0; margin: auto; width: 30px; height: 30px; border-radius: 50%;
-    background: rgba(0,0,0,.65) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%237DFF3C' d='M9 7v10l8-5z'/%3E%3C/svg%3E") center/70% no-repeat;
-  }
-  @media (max-width: 600px) { .minis button { width: 104px; } }
+  /* Aparecer al bajar */
+  .aparece{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+  .aparece.visto{opacity:1;transform:none}
 
-  /* Pestañas de planeta */
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
-  .tabs button {
-    font: inherit; font-weight: 700; font-size: .92rem; cursor: pointer; padding: 6px 14px; border-radius: 99px;
-    color: var(--suave); background: rgba(255,255,255,.04); border: 1px solid var(--borde); transition: color .2s, background .2s, border-color .2s;
-  }
-  .tabs button:hover { color: var(--texto); }
-  .tabs button[aria-selected="true"] { color: var(--verde); border-color: rgba(125,255,60,.45); background: rgba(125,255,60,.1); }
+  /* Visor de tráilers */
+  .escenario{position:relative;aspect-ratio:16/9;background:#000;border-radius:18px;border:1px solid var(--borde);overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+  .escenario img,.escenario video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+  .escenario [hidden]{display:none}
+  .minis{display:flex;gap:10px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:thin;scrollbar-color:#3b4834 transparent}
+  .minis button{position:relative;flex:none;width:150px;aspect-ratio:16/9;padding:0;cursor:pointer;overflow:hidden;border-radius:10px;border:2px solid transparent;background:#000;opacity:.55;transition:opacity .25s,border-color .25s,transform .25s}
+  .minis button:hover{opacity:1;transform:translateY(-2px)}
+  .minis button[aria-current=true]{opacity:1;border-color:var(--verde)}
+  .minis img{width:100%;height:100%;object-fit:cover;display:block}
+  .minis .play::after{content:"";position:absolute;inset:0;margin:auto;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.65) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%237DFF3C' d='M9 7v10l8-5z'/%3E%3C/svg%3E") center/70% no-repeat}
+  @media(max-width:600px){.minis button{width:112px}}
 
-  /* Galería en cuadrícula (no carrusel: el de Gameplay ya va justo arriba) */
-  .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 10px; margin-top: 14px; }
-  .rejilla img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; display: block; }
+  /* Planetas: el fondo de la sección toma el color del planeta */
+  #planetas{position:relative;isolation:isolate}
+  #planetas::before{content:"";position:absolute;inset:0 -20% -10%;z-index:-1;background:radial-gradient(55% 45% at 50% 55%,var(--tono,#3a2a10),transparent 70%);opacity:.55;transition:background 1s}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+  .tabs button{font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;padding:7px 15px;border-radius:99px;color:var(--suave);background:rgba(255,255,255,.04);border:1px solid var(--borde);transition:color .25s,background .25s,border-color .25s}
+  .tabs button:hover{color:var(--texto)}
+  .tabs button[aria-selected=true]{color:var(--verde);border-color:rgba(125,255,60,.5);background:rgba(125,255,60,.1)}
+  .carrusel{--w:min(600px,74vw);overflow:hidden;user-select:none;-webkit-user-select:none;margin-top:10px}
+  .escena3d{position:relative;height:calc(var(--w)*9/16 + 34px);perspective:1200px;touch-action:pan-y;cursor:grab;overflow:hidden}
+  .escena3d:active{cursor:grabbing}
+  .pista{position:absolute;inset:0;transform-style:preserve-3d}
+  .tarjeta{position:absolute;left:50%;top:14px;width:var(--w);margin-left:calc(var(--w)/-2);aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--borde);background:#000;box-shadow:0 22px 40px rgba(0,0,0,.55);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .7s;will-change:transform}
+  .tarjeta img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .carrusel.juego{--w:min(700px,82vw)}
+  .carrusel.juego .escena3d{height:calc(var(--w)*1080/2340 + 34px)}
+  .carrusel.juego .tarjeta{aspect-ratio:2340/1080}
+  .escena3d.arrastrando .tarjeta{transition:none}
+  .leyenda{text-align:center;min-height:26px;color:var(--suave);font-size:.95rem;margin-top:4px}
+  .puntos{display:flex;justify-content:center;gap:2px}
+  .puntos button{width:26px;height:26px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+  .puntos button::after{content:"";width:8px;height:8px;border-radius:99px;background:#3b4834;transition:.3s}
+  .puntos button[aria-current=true]::after{width:22px;background:var(--verde)}
 
-  /* Carrusel 3D como el de Opsira: las tarjetas giran alrededor de la del centro; se mueve solo y con el dedo. */
-  .carrusel { --w: min(600px, 74vw); user-select: none; -webkit-user-select: none; margin-top: 10px; }
-  .escena3d { position: relative; height: calc(var(--w) * 9 / 16 + 34px); perspective: 1200px; touch-action: pan-y; cursor: grab; overflow: hidden; }
-  .escena3d:active { cursor: grabbing; }
-  .pista { position: absolute; inset: 0; transform-style: preserve-3d; }
-  .tarjeta {
-    position: absolute; left: 50%; top: 14px; width: var(--w); margin-left: calc(var(--w) / -2); aspect-ratio: 16/9;
-    border-radius: 14px; overflow: hidden; border: 1px solid var(--borde); background: #000; box-shadow: 0 22px 40px rgba(0,0,0,.55);
-    transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .7s, filter .7s; will-change: transform; -webkit-tap-highlight-color: transparent;
-  }
-  .tarjeta img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
-  /* Gameplay: capturas del celular (2340x1080), a su proporción para no cortar los controles */
-  .carrusel.juego { --w: min(680px, 80vw); }
-  .carrusel.juego .escena3d { height: calc(var(--w) * 1080 / 2340 + 34px); }
-  .carrusel.juego .tarjeta { aspect-ratio: 2340/1080; }
-  .escena3d.arrastrando .tarjeta { transition: none; }
-  .leyenda { text-align: center; min-height: 26px; color: var(--suave); font-size: .95rem; margin-top: 4px; }
-  .puntos { display: flex; justify-content: center; gap: 2px; }
-  .puntos button { width: 26px; height: 26px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; }
-  .puntos button::after { content: ""; width: 8px; height: 8px; border-radius: 99px; background: #4b5a41; transition: .3s; }
-  .puntos button[aria-current="true"]::after { width: 22px; background: var(--verde); }
-  @media (prefers-reduced-motion: reduce) { .tarjeta { transition: none; } }
+  /* Bestiario: tarjetas que siguen al dedo o al ratón */
+  .moscas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,45%),1fr));gap:14px}
+  @media(max-width:600px){.mosca img{height:120px}.mosca{padding:12px 10px}.mosca h3{font-size:1rem}.mosca p{font-size:.82rem}}
+  .mosca{position:relative;border-radius:18px;padding:18px 16px 16px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--borde);overflow:hidden;transform:perspective(800px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .25s,border-color .3s}
+  .mosca::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,30%),rgba(125,255,60,.16),transparent 60%);opacity:0;transition:opacity .3s}
+  .mosca:hover{border-color:rgba(125,255,60,.35)}
+  .mosca:hover::before{opacity:1}
+  .mosca img{display:block;width:100%;height:190px;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .mosca:hover img{transform:translateY(-6px) scale(1.05)}
+  .mosca h3{margin:10px 0 2px;font-size:1.15rem}
+  .mosca p{margin:0;color:var(--suave);font-size:.92rem}
 
-  .cierre { text-align: center; }
-  footer { margin-top: 56px; padding-bottom: 40px; color: var(--suave); font-size: .85rem; text-align: center; }
-  footer a { color: var(--suave); }
+  /* Galería con visor a pantalla completa */
+  .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:10px}
+  .rejilla img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;cursor:zoom-in;transition:transform .35s,filter .35s;filter:brightness(.9)}
+  .rejilla img:hover{transform:scale(1.02);filter:none}
+  dialog{border:0;padding:0;background:transparent;max-width:min(1400px,96vw)}
+  dialog::backdrop{background:rgba(0,0,0,.88);backdrop-filter:blur(4px)}
+  dialog img{display:block;width:100%;height:auto;border-radius:12px}
+  dialog p{text-align:center;color:var(--suave);margin:10px 0 0}
+
+  /* Cierre */
+  .cierre{position:relative;margin-top:100px;padding:110px 20px;text-align:center;overflow:hidden;isolation:isolate}
+  .cierre img.fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:brightness(.4) saturate(1.1)}
+  .cierre::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--fondo),transparent 30%,transparent 70%,var(--fondo))}
+  .cierre .sub{margin-left:auto;margin-right:auto}
+  footer{padding:30px 20px 40px;color:var(--suave);font-size:.85rem;text-align:center}
+  footer a{color:var(--suave)}
+
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.aparece{opacity:1;transform:none;transition:none}.tarjeta,.mosca,.mosca img{transition:none}.bajar::after{animation:none}}
 </style>
 </head>
 <body>
-<header>
-  <a class="cabeza" href="./">
-    <img src="img/icono.webp" alt="" width="256" height="256">
-    <div class="nombre">Flies Must Die<small>Juego para Android</small></div>
-  </a>
-  <a class="estudio" href="https://br105.github.io/">Gecko Apps</a>
+<header class="barra" id="barra">
+  <a class="cabeza" href="./"><img src="img/icono.webp" alt="" width="36" height="36">Flies Must Die</a>
+  <nav>
+    <a href="#trailers">Tráilers</a><a href="#planetas">Planetas</a><a href="#moscas">Moscas</a><a href="#galeria-sec">Galería</a>
+    <a class="mini-boton" href="testers.html">Probarlo</a>
+  </nav>
 </header>
 
-<main>
-  <div class="hero">
+<div class="portada" id="portada">
+  <img class="poster" src="img/fondo.jpg" alt="" id="poster">
+  <div class="caja">
     <span class="estado">Android · en pruebas</span>
     <h1><img src="img/logo.webp" alt="Flies Must Die" width="820" height="740"></h1>
     <p class="intro">Eres un alien harto de las moscas mutantes. Dispara y sobrevive en 8 planetas.</p>
-    <a class="boton" href="testers.html">Quiero probarlo</a>
+    <div class="acciones">
+      <a class="boton" href="testers.html">Quiero probarlo</a>
+      <a class="boton fantasma" href="#trailers">Ver tráiler</a>
+    </div>
     <span class="nota">Gratis. Se juega sin conexión.</span>
   </div>
+  <span class="bajar" aria-hidden="true"></span>
+</div>
 
-  <div class="visor">
-    <div class="escenario" id="escenario">
-      <video id="vid" controls playsinline preload="none" poster="img/portada-trailer.jpg"></video>
-      <img id="foto" alt="" hidden>
+<main>
+  <section id="trailers" class="ancho">
+    <p class="etiqueta aparece">Tráilers</p>
+    <h2 class="aparece">Míralo en acción</h2>
+    <div class="aparece">
+      <div class="escenario" id="escenario">
+        <video id="vid" controls playsinline preload="none" poster="img/portada-epico.jpg"></video>
+        <img id="foto" alt="" hidden>
+      </div>
+      <div class="minis" id="minis"></div>
     </div>
-    <div class="minis" id="minis"></div>
-  </div>
+  </section>
 
-  <section>
-    <h2>Gameplay</h2>
-    <p class="sub">8 planetas, 8 peligros. Cada uno con su clima, y el clima también ayuda a las moscas.</p>
-    <div class="tabs" id="tabs" role="tablist" aria-label="Planetas"></div>
+  <section id="planetas" class="ancho">
+    <p class="etiqueta aparece">8 planetas</p>
+    <h2 class="aparece">Cada planeta, su peligro</h2>
+    <p class="sub aparece">Cada uno con su clima, y el clima también ayuda a las moscas.</p>
+    <div class="tabs aparece" id="tabs" role="tablist" aria-label="Planetas"></div>
     <div class="carrusel juego" id="carPlaneta" aria-roledescription="carrusel" aria-label="Capturas del planeta"></div>
   </section>
 
-  <section>
-    <h2>Galería</h2>
+  <section id="moscas" class="ancho">
+    <p class="etiqueta aparece">Bestiario</p>
+    <h2 class="aparece">Conoce a las moscas</h2>
+    <p class="sub aparece">Mutaron, crecieron y cada una pelea a su manera.</p>
+    <div class="moscas" id="listaMoscas"></div>
+  </section>
+
+  <section id="galeria-sec" class="ancho">
+    <p class="etiqueta aparece">Galería</p>
+    <h2 class="aparece">Capturas</h2>
     <div class="rejilla" id="galeria"></div>
   </section>
 
-  <section class="cierre">
-    <h2>Está en pruebas y faltan testers</h2>
-    <p class="sub" style="margin-left:auto;margin-right:auto">Son tres pasos con tu cuenta de Google: te unes, aceptas la prueba y lo descargas.</p>
-    <a class="boton" href="testers.html">Quiero probarlo</a>
-  </section>
+  <div class="cierre">
+    <img class="fondo" src="img/portada-epico.jpg" alt="" loading="lazy">
+    <h2 class="aparece">Está en pruebas y faltan testers</h2>
+    <p class="sub aparece">Son tres pasos con tu cuenta de Google: te unes, aceptas la prueba y lo descargas.</p>
+    <a class="boton aparece" href="testers.html">Quiero probarlo</a>
+  </div>
 </main>
+
+<dialog id="visorFoto"><img alt=""><p></p></dialog>
 
 <footer>
   Flies Must Die · <a href="https://br105.github.io/">Gecko Apps</a> ·
@@ -182,8 +211,8 @@
   // v: video (se elige la versión ligera en celular), i: imagen. p: miniatura.
   var movil = innerWidth < 700;
   var medios = [
-    { v: movil ? 'video/trailer-movil.mp4' : 'video/trailer.mp4', p: 'img/portada-trailer.jpg', t: 'Tráiler' },
     { v: movil ? 'video/trailer-epico-movil.mp4' : 'video/trailer-epico.mp4', p: 'img/portada-epico.jpg', t: 'Tráiler épico' },
+    { v: movil ? 'video/trailer-movil.mp4' : 'video/trailer.mp4', p: 'img/portada-trailer.jpg', t: 'Tráiler' },
     { v: 'video/corriendo.mp4', p: 'img/p-corriendo.jpg', t: 'Jugabilidad' }
   ];
   var vid = document.getElementById('vid'), foto = document.getElementById('foto'), minis = document.getElementById('minis');
@@ -302,6 +331,67 @@
     document.getElementById('galeria').appendChild(i);
   });
 
+</script>
+<script>
+  // ---------- Capa interactiva ----------
+  var calma = matchMedia('(prefers-reduced-motion: reduce)').matches, ahorro = navigator.connection && navigator.connection.saveData;
+  // Video de fondo: solo si no piden menos movimiento ni ahorro de datos
+  if (!calma && !ahorro) {
+    var v = document.createElement('video');
+    v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.setAttribute('aria-hidden', 'true');
+    v.poster = 'img/fondo.jpg'; v.src = 'video/fondo.mp4';
+    v.addEventListener('playing', function () { document.getElementById('poster').remove(); }, { once: true });
+    document.getElementById('portada').prepend(v);
+  }
+  // Barra y paralaje de la portada
+  var barra = document.getElementById('barra'), portada = document.getElementById('portada'), pend = false;
+  addEventListener('scroll', function () {
+    if (pend) return; pend = true;
+    requestAnimationFrame(function () {
+      pend = false; var y = scrollY;
+      barra.classList.toggle('solida', y > 40);
+      if (!calma && y < innerHeight) { var f = portada.querySelector('video,.poster'); if (f) f.style.transform = 'translateY(' + y * 0.3 + 'px) scale(' + (1 + y / innerHeight * 0.08) + ')'; }
+    });
+  }, { passive: true });
+  // El fondo de Planetas toma el color del planeta elegido
+  var tonos = ['#8a4a12', '#3f6f8f', '#8a2410', '#5a5a3a', '#6a2a5a', '#2a6a4a', '#3a6a8a', '#5a3a2a'];
+  [].forEach.call(document.querySelectorAll('#tabs button'), function (b, k) {
+    b.addEventListener('click', function () { document.getElementById('planetas').style.setProperty('--tono', tonos[k]); });
+  });
+  document.getElementById('planetas').style.setProperty('--tono', tonos[0]);
+  // Bestiario
+  [['glotona', 'Glotona', 'Va directo por la fruta y se la come.'],
+   ['pelotera', 'Pelotera', 'Empuja una bola de chatarra.'],
+   ['patinadora', 'Patinadora', 'Se desliza por el hielo de Crionix.'],
+   ['bombardera', 'Bombardera', 'Suelta bombas desde el aire.'],
+   ['kamikaze', 'Moskamikaze', 'Se lanza directo contra ti.'],
+   ['salivex', 'Salivex', 'Te escupe desde lejos.'],
+   ['excavadora', 'Fosora', 'Se encuentra en Ferrox.'],
+   ['iman', 'Imán', 'Se encuentra en Chataris.'],
+   ['prisma', 'Prisma', 'Se encuentra en Cristalia.'],
+   ['geoda', 'Geoda', 'Se encuentra en Cristalia.'],
+   ['vorax', 'Reina Vórax', 'La reina del enjambre.']
+  ].forEach(function (m) {
+    var a = document.createElement('article'); a.className = 'mosca aparece';
+    a.innerHTML = '<img src="img/mob/' + m[0] + '.webp" alt="' + m[1] + '" loading="lazy" width="420" height="420"><h3>' + m[1] + '</h3><p>' + m[2] + '</p>';
+    if (!calma) a.addEventListener('pointermove', function (e) {
+      var r = a.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      a.style.setProperty('--mx', x * 100 + '%'); a.style.setProperty('--my', y * 100 + '%');
+      a.style.setProperty('--ry', (x - .5) * 10 + 'deg'); a.style.setProperty('--rx', (.5 - y) * 10 + 'deg');
+    });
+    a.addEventListener('pointerleave', function () { a.style.setProperty('--rx', 0); a.style.setProperty('--ry', 0); });
+    document.getElementById('listaMoscas').appendChild(a);
+  });
+  // Galería: tocar una foto la abre en grande
+  var visor = document.getElementById('visorFoto');
+  [].forEach.call(document.querySelectorAll('#galeria img'), function (i) {
+    i.classList.add('aparece');
+    i.addEventListener('click', function () { visor.querySelector('img').src = i.src; visor.querySelector('img').alt = i.alt; visor.querySelector('p').textContent = i.alt; visor.showModal(); });
+  });
+  visor.addEventListener('click', function () { visor.close(); });
+  // Aparecer al bajar
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+  [].forEach.call(document.querySelectorAll('.aparece'), function (el, i) { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
 </script>
 </body>
 </html>
