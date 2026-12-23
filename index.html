@@ -155,6 +155,17 @@
   dialog img{width:min(94vw,1700px);height:auto;max-height:90svh;object-fit:contain;border-radius:20px}
   dialog button{position:fixed;top:14px;right:14px;width:46px;height:46px;border:0;border-radius:12px;background:var(--panel);color:var(--texto);font-size:1.4rem;cursor:pointer}
 
+  /* Flies Must Rush, el otro juego del mismo universo */
+  .rush{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;padding:clamp(26px,4vw,52px)}
+  .rush>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .rush::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,15,28,.94),rgba(12,15,28,.8) 36%,transparent 66%)}
+  .rush h2 img{width:min(270px,60vw);height:auto}
+  .rush h2{transform:none}
+  .rush p{max-width:36ch;margin:18px 0 22px;font-size:1.1rem}
+  .rush .botones{display:flex;flex-wrap:wrap;gap:12px}
+  .rush .demo{background:var(--baba);color:#2a1c00}.rush .demo:hover{background:#ffdc55}
+  @media(max-width:760px){.rush{padding:250px 20px 24px}.rush>img{height:330px;object-position:47% 60%}.rush{background:#0c0f1c}.rush::after{background:linear-gradient(180deg,transparent 130px,#0c0f1c 320px)}}
+
   .cierre{margin-top:clamp(80px,12vw,150px);padding:clamp(210px,25vw,370px) 0 70px;overflow:hidden}
   .cierre .esc{object-position:50% 30%}
   .cierre::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--fondo) 4%,rgba(24,12,10,.86) 50%,rgba(24,12,10,.45))}
@@ -261,6 +272,15 @@
     </div>
   </section>
 
+  <section class="ancho" id="rush">
+    <div class="rush">
+      <img src="img/rush.webp" alt="" width="1400" height="788" loading="lazy">
+      <h2><img src="img/rush-logo.webp" alt="Flies Must Rush" width="560" height="524" loading="lazy"></h2>
+      <p>Otro juego del mismo universo, en desarrollo para Android. Dirige a un pelotón de ixaris, la raza de Zix, por carriles llenos de moscas.</p>
+      <div class="botones"><a class="boton demo" href="https://br105.github.io/fliesmustrush-releases/#demo">Jugar la demo</a><a class="boton" href="https://br105.github.io/fliesmustrush-releases/">Ver la página</a></div>
+    </div>
+  </section>
+
   <div class="cierre" id="tester">
     <img class="esc" src="img/f-cierre.webp" alt="" loading="lazy">
     <div class="ancho">
@@ -279,6 +299,7 @@
 
 <footer><div class="ancho">
   <span>Flies Must Die, de <a href="https://br105.github.io/">Gecko Apps</a></span>
+  <a href="https://br105.github.io/fliesmustrush-releases/">Flies Must Rush</a>
   <a href="privacidad.html">Política de privacidad</a>
   <a href="mailto:geckoappsdev@gmail.com?subject=Flies%20Must%20Die">geckoappsdev@gmail.com</a>
 </div></footer>
