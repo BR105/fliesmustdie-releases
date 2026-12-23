@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flies Must Die — juego de disparos para Android</title>
-<meta name="claude:search" content="Página del juego Flies Must Die para Android: portada con video del juego, tráilers, carrusel de capturas por planeta, bestiario de moscas y galería. Diseño oscuro con verde neón, estilo página de videojuego.">
+<title>Flies Must Die, juego de disparos para Android</title>
+<meta name="claude:search" content="Página del juego Flies Must Die para Android: portada con video, siete tráilers, cuatro héroes animados con sus armas y habilidades, ocho planetas en carriles, moscas y pasos para ser tester. Fondo café rojizo con baba verde animada.">
 <meta name="description" content="Eres un alien harto de las moscas mutantes. Dispara y sobrevive en 8 planetas. Juego para Android, en pruebas.">
 <link rel="canonical" href="https://br105.github.io/fliesmustdie-releases/">
 <meta property="og:type" content="website">
@@ -14,386 +14,338 @@
 <meta property="og:url" content="https://br105.github.io/fliesmustdie-releases/">
 <meta property="og:image" content="https://br105.github.io/fliesmustdie-releases/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#12240A">
+<meta name="theme-color" content="#180C0A">
 <link rel="icon" href="img/icono.webp">
-<link rel="preload" as="image" href="img/fondo.jpg">
 <style>
-  :root{color-scheme:dark;--fondo:#070b07;--texto:#f2f5ee;--suave:#a9b5a0;--verde:#7DFF3C;--naranja:#FF8A1F;--borde:rgba(255,255,255,.09);--acento:#7DFF3C}
+  @font-face{font-family:Titulos;src:url(img/titulos.ttf);font-weight:700;font-display:swap}
+  :root{color-scheme:dark;--fondo:#180c0a;--panel:#2b1712;--texto:#f4f3ee;--suave:#cdb9ae;--verde:#7dff3c;--baba:#f2c832;--morado:#8a3fc4;--borde:rgba(255,255,255,.1);--curva:cubic-bezier(.2,.8,.2,1)}
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;overflow-x:hidden}
-  main{overflow-x:clip}
-  body{margin:0;color:var(--texto);background:var(--fondo);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
-  a{color:var(--verde)}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--verde);outline-offset:3px;border-radius:8px}
-  .ancho{max-width:1080px;margin:0 auto;padding:0 20px}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{margin:0;color:var(--texto);background:var(--fondo);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+  a{color:var(--baba)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--baba);outline-offset:3px}
+  h1,h2,h3{font-family:Titulos,system-ui,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+  h2{font-size:clamp(2.1rem,5.8vw,4.2rem);line-height:.98;text-transform:uppercase;-webkit-text-stroke:.035em currentColor;paint-order:stroke fill;transform:skewX(-7deg);transform-origin:0 100%;letter-spacing:-.01em}
+  p{margin:0;text-wrap:pretty}
+  img{display:block}
+  .ancho{max-width:1180px;margin:0 auto;padding:0 20px}
+  section,section.ancho{padding-top:clamp(80px,12vw,150px)}
+  .sub{color:var(--suave);max-width:54ch;margin-top:16px}
 
-  /* Barra fija que se oscurece al bajar */
-  .barra{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;transition:background .4s,backdrop-filter .4s}
-  .barra.solida{background:rgba(7,11,7,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--borde)}
-  .cabeza{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:800}
+  .barra{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;transition:background .3s}
+  .barra.solida{background:rgba(24,12,10,.94)}
+  .cabeza{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:800;opacity:0;transition:opacity .3s}
+  .solida .cabeza,.cabeza:focus-visible{opacity:1}
   .cabeza img{width:36px;height:36px;border-radius:9px}
-  .barra nav{display:flex;gap:6px;align-items:center}
-  .barra nav a{color:var(--suave);text-decoration:none;font-size:.9rem;padding:6px 10px;border-radius:8px}
-  .barra nav a:hover{color:var(--texto)}
-  .barra .mini-boton{color:#0d2305;background:var(--verde);font-weight:800}
-  @media(max-width:700px){.barra nav a:not(.mini-boton){display:none}}
+  .barra nav{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(24,12,10,.6)}
+  .barra nav a{color:var(--texto);text-decoration:none;font-weight:600;font-size:.92rem;padding:8px 12px;border-radius:8px}
+  .barra nav a:hover{background:rgba(255,255,255,.12)}
 
-  /* Portada: el juego en movimiento detrás */
-  .portada{position:relative;min-height:100svh;display:grid;place-items:end center;overflow:hidden;isolation:isolate}
-  .portada video,.portada .poster{position:absolute;inset:-6% 0 0;width:100%;height:106%;object-fit:cover;z-index:-2;will-change:transform}
-  .portada::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,11,7,.35) 0,rgba(7,11,7,.15) 35%,rgba(7,11,7,.85) 78%,var(--fondo) 100%),radial-gradient(80% 60% at 50% 40%,transparent,rgba(0,0,0,.45))}
-  .portada .caja{text-align:center;padding:0 20px 11vh}
-  .estado{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--verde);border:1px solid rgba(125,255,60,.4);background:rgba(10,20,8,.55);backdrop-filter:blur(6px);padding:5px 14px;border-radius:99px;margin-bottom:16px}
-  h1{margin:0 0 14px}
-  h1 img{display:block;width:min(430px,76vw);height:auto;margin:0 auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
-  .intro{color:#dfe6d8;font-size:clamp(1.02rem,2.4vw,1.25rem);max-width:34ch;margin:0 auto 24px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
-  .acciones{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-  .boton{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;padding:13px 24px;border-radius:12px;background:var(--verde);color:#0d2305;border:0;font-size:1rem;cursor:pointer;transition:transform .2s,box-shadow .2s}
-  .boton:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(125,255,60,.25)}
-  .boton.fantasma{background:rgba(255,255,255,.08);color:var(--texto);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
-  .nota{display:block;margin-top:12px;font-size:.85rem;color:var(--suave)}
-  .bajar{position:absolute;bottom:18px;left:50%;width:22px;height:34px;margin-left:-11px;border:2px solid rgba(255,255,255,.4);border-radius:12px}
-  .bajar::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#fff;animation:rueda 1.8s infinite}
-  @keyframes rueda{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+  .portada{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+  .portada img.fondo,.portada video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .portada::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(24,12,10,.9),rgba(24,12,10,.55) 34%,transparent 58%),linear-gradient(0deg,rgba(24,12,10,.5),transparent 22%)}
+  .portada .ancho{width:100%}
+  .portada .caja{width:min(430px,38vw)}
+  h1 img{width:100%;height:auto;filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
+  .alto{position:relative;width:min(100%,52svh)}
+  .alto picture{display:block;position:relative;margin-bottom:-26.5%;pointer-events:none}.alto~*{position:relative}   /* debajo de DIE hay lugar para que caigan las gotas */
+  .ala{position:absolute;left:0;top:0;width:100%;height:auto;transform-origin:47.1% 27.6%;animation:ala-i 6.5s 2s infinite}.ala-d{transform-origin:49.6% 27.5%;animation-name:ala-d}   /* aletean de vez en cuando */
+  @keyframes ala-i{0%,13%,100%{transform:none}1.5%,5%,8.5%{transform:rotate(-17deg)}3.2%,6.7%{transform:rotate(7deg)}10.5%{transform:rotate(-7deg)}}
+  @keyframes ala-d{0%,13%,100%{transform:none}1.5%,5%,8.5%{transform:rotate(17deg)}3.2%,6.7%{transform:rotate(-7deg)}10.5%{transform:rotate(7deg)}}
+  @media(prefers-reduced-motion:reduce){.ala{animation:none}}
+  .lema{font-size:1.2rem;line-height:1.45;margin:22px 0;max-width:32ch}
+  .boton{display:inline-block;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:12px;background:var(--verde);color:#0d2305;transition:transform .2s var(--curva),background .2s}
+  .boton:hover{background:#86f046;transform:translateY(-2px)}
+  .boton:active{transform:scale(.97)}
+  .nota{margin-top:12px;font-size:.92rem;color:#eadfd6}
+  @media(max-width:760px){
+    .barra nav a{padding:8px 9px;font-size:.86rem}.cabeza span{display:none}
+    .portada{align-items:stretch}
+    .portada::after{background:linear-gradient(0deg,var(--fondo) 3%,rgba(24,12,10,.86) 24%,transparent 48%)}
+    .portada .caja{width:100%;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:74px 0 34px}
+    h1{width:min(300px,74vw,42svh)}
+    .lema{margin:auto 0 16px;font-size:1.1rem}
+  }
 
-  section{padding:90px 0 0}
-  .etiqueta{font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--verde);margin:0 0 10px}
-  h2{font-size:clamp(1.7rem,4.6vw,2.7rem);line-height:1.08;letter-spacing:-.025em;margin:0 0 10px}
-  .sub{color:var(--suave);margin:0 0 26px;max-width:56ch}
+  /* Escenario de fondo con baba en la orilla (FMR-Promo/fuente/baba_orilla.py): bucle, y quieta si piden menos movimiento */
+  .universo,.infinito,.cierre{position:relative;isolation:isolate}
+  .universo::before,.infinito::before,.cierre::before{content:"";position:absolute;z-index:2;inset:-4px 0 auto;height:clamp(200px,26vw,400px);background:url(img/baba-anim.webp) 0 0/auto 100% repeat-x;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent);pointer-events:none}
+  .infinito::before{background-position-x:-620px}.cierre::before{background-position-x:-240px}
+  @media(prefers-reduced-motion:reduce){.universo::before,.infinito::before,.cierre::before{background-image:url(img/baba.webp)}}
+  .esc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 
-  /* Aparecer al bajar */
-  .aparece{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
-  .aparece.visto{opacity:1;transform:none}
+  /* Trailers */
+  .universo{padding:clamp(180px,22vw,320px) 0 0}
+  .escenario{position:relative;aspect-ratio:16/9;margin-top:34px;border-radius:18px;overflow:hidden;background:#000}
+  .escenario video{display:block;width:100%;height:100%}
+  .sonido{position:absolute;top:14px;right:14px;padding:10px 16px;border:0;border-radius:10px;background:rgba(10,5,4,.82);color:var(--texto);font:700 .92rem/1.2 system-ui,sans-serif;cursor:pointer}.sonido:hover{background:#000}.sonido[hidden]{display:none}
+  .minis{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:14px;padding:0 14px}
+  .minis button{position:relative;aspect-ratio:16/10;padding:0;border:0;border-radius:10px;overflow:hidden;cursor:pointer;background:#000;color:var(--texto);transform:skewX(-7deg);transition:box-shadow .2s}
+  .minis img{position:absolute;left:50%;top:0;height:100%;width:130%;object-fit:cover;transform:translateX(-50%) skewX(7deg);transition:filter .2s}
+  .minis button::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent 62%)}
+  .minis span{position:absolute;z-index:1;left:10px;bottom:7px;font:700 .92rem/1 Titulos,sans-serif;transform:skewX(7deg)}
+  .minis button:hover{box-shadow:0 0 0 3px rgba(125,255,60,.5)}.minis [aria-current=true]{box-shadow:0 0 0 3px var(--verde)}
+  @media(max-width:760px){.minis{display:flex;overflow-x:auto;padding:6px 14px 14px;scrollbar-width:thin}.minis button{flex:none;width:132px}}
 
-  /* Visor de tráilers */
-  .escenario{position:relative;aspect-ratio:16/9;background:#000;border-radius:18px;border:1px solid var(--borde);overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
-  .escenario img,.escenario video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
-  .escenario [hidden]{display:none}
-  .minis{display:flex;gap:10px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:thin;scrollbar-color:#3b4834 transparent}
-  .minis button{position:relative;flex:none;width:150px;aspect-ratio:16/9;padding:0;cursor:pointer;overflow:hidden;border-radius:10px;border:2px solid transparent;background:#000;opacity:.55;transition:opacity .25s,border-color .25s,transform .25s}
-  .minis button:hover{opacity:1;transform:translateY(-2px)}
-  .minis button[aria-current=true]{opacity:1;border-color:var(--verde)}
-  .minis img{width:100%;height:100%;object-fit:cover;display:block}
-  .minis .play::after{content:"";position:absolute;inset:0;margin:auto;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.65) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%237DFF3C' d='M9 7v10l8-5z'/%3E%3C/svg%3E") center/70% no-repeat}
-  @media(max-width:600px){.minis button{width:112px}}
+  /* Planetas: ocho carriles que se abren */
+  .carriles{display:flex;gap:10px;height:min(620px,78vh);max-width:1500px;margin:40px auto 0;padding:0 54px}
+  .carril{position:relative;flex:1 1 0;min-width:0;padding:0;border:0;border-radius:16px;overflow:hidden;cursor:pointer;font:inherit;color:var(--texto);text-align:left;background:var(--panel);transform:skewX(-6deg);transition:flex-grow .6s var(--curva),box-shadow .3s}
+  .carril:hover{box-shadow:0 0 0 3px rgba(125,255,60,.55)}
+  .carril[aria-expanded=true]{flex-grow:9;cursor:default;box-shadow:0 0 0 4px var(--verde)}
+  .carril>img{position:absolute;left:50%;top:0;width:max(100% + 80px,820px);height:100%;transform:translateX(-50%) skewX(6deg);object-fit:cover}
+  .carril:not([aria-expanded=true])>img{filter:brightness(.62)}.carril:hover>img{filter:none!important}
+  .carril::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(24,12,10,.92),transparent 46%)}
+  .carril .txt{position:absolute;z-index:1;left:0;bottom:0;padding:0 24px 26px 34px;transform:skewX(6deg)}
+  .carril strong{display:block;font:700 1.35rem/1.05 Titulos,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+  .carril:not([aria-expanded=true]) .txt{left:50%;bottom:30px;padding:0;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg) skewY(6deg)}
+  .carril[aria-expanded=true] strong{font-size:clamp(1.9rem,3.4vw,3rem)}
+  .carril .que{display:block;margin-top:8px;width:min(460px,76vw);font-size:1.1rem;color:#f2e7de}
+  .carril:not([aria-expanded=true]) .que{display:none}
+  .fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+  .fotos button{padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden}
+  .fotos img{width:100%;height:auto;aspect-ratio:2340/1080;object-fit:cover;transition:transform .4s var(--curva)}
+  .fotos button:hover img{transform:scale(1.05)}
+  @media(max-width:860px){
+    .carriles{flex-direction:column;height:auto;padding:0 20px;gap:8px}.carril{flex:none;height:64px;transform:none;transition:height .5s var(--curva)}
+    .carril[aria-expanded=true]{height:min(300px,70vw)}.carril>img{width:100%;height:min(300px,70vw);top:50%;transform:translate(-50%,-50%)}
+    .carril .txt,.carril:not([aria-expanded=true]) .txt{left:0;bottom:0;padding:0 18px 18px;writing-mode:horizontal-tb;transform:none}
+    .fotos{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  }
 
-  /* Planetas: el fondo de la sección toma el color del planeta */
-  #planetas{position:relative;isolation:isolate}
-  #planetas::before{content:"";position:absolute;inset:0 -20% -10%;z-index:-1;background:radial-gradient(55% 45% at 50% 55%,var(--tono,#3a2a10),transparent 70%);opacity:.55;transition:background 1s}
-  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
-  .tabs button{font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;padding:7px 15px;border-radius:99px;color:var(--suave);background:rgba(255,255,255,.04);border:1px solid var(--borde);transition:color .25s,background .25s,border-color .25s}
-  .tabs button:hover{color:var(--texto)}
-  .tabs button[aria-selected=true]{color:var(--verde);border-color:rgba(125,255,60,.5);background:rgba(125,255,60,.1)}
-  .carrusel{--w:min(600px,74vw);overflow:hidden;user-select:none;-webkit-user-select:none;margin-top:10px}
-  .escena3d{position:relative;height:calc(var(--w)*9/16 + 34px);perspective:1200px;touch-action:pan-y;cursor:grab;overflow:hidden}
-  .escena3d:active{cursor:grabbing}
-  .pista{position:absolute;inset:0;transform-style:preserve-3d}
-  .tarjeta{position:absolute;left:50%;top:14px;width:var(--w);margin-left:calc(var(--w)/-2);aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--borde);background:#000;box-shadow:0 22px 40px rgba(0,0,0,.55);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .7s;will-change:transform}
-  .tarjeta img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-  .carrusel.juego{--w:min(700px,82vw)}
-  .carrusel.juego .escena3d{height:calc(var(--w)*1080/2340 + 34px)}
-  .carrusel.juego .tarjeta{aspect-ratio:2340/1080}
-  .escena3d.arrastrando .tarjeta{transition:none}
-  .leyenda{text-align:center;min-height:26px;color:var(--suave);font-size:.95rem;margin-top:4px}
-  .puntos{display:flex;justify-content:center;gap:2px}
-  .puntos button{width:26px;height:26px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
-  .puntos button::after{content:"";width:8px;height:8px;border-radius:99px;background:#3b4834;transition:.3s}
-  .puntos button[aria-current=true]::after{width:22px;background:var(--verde)}
+  /* Madriguera: cada toque suelta una mosca (mosca.js) */
+  .con-nido{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px clamp(20px,5vw,70px)}
+  .madriguera{position:relative;width:clamp(260px,27vw,350px);aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 88%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .madriguera img{display:block;width:100%;height:100%;filter:drop-shadow(0 22px 18px rgba(0,0,0,.5));transition:filter .2s}.madriguera:hover img{filter:drop-shadow(0 22px 18px rgba(0,0,0,.5)) brightness(1.12)}.madriguera:disabled{cursor:default}
+  .madriguera:focus-visible,[data-m]:focus-visible{outline:3px solid #7dff3c;outline-offset:4px;border-radius:14px}
+  .madriguera-nota{min-height:3.4em}
+  @media(max-width:760px){.con-nido{grid-template-columns:1fr}.madriguera{margin:auto}}
+  @media(prefers-reduced-motion:reduce){.madriguera-nota{display:none}}
 
-  /* Bestiario: tarjetas que siguen al dedo o al ratón */
-  .moscas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,45%),1fr));gap:14px}
-  @media(max-width:600px){.mosca img{height:120px}.mosca{padding:12px 10px}.mosca h3{font-size:1rem}.mosca p{font-size:.82rem}}
-  .mosca{position:relative;border-radius:18px;padding:18px 16px 16px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--borde);overflow:hidden;transform:perspective(800px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .25s,border-color .3s}
-  .mosca::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,30%),rgba(125,255,60,.16),transparent 60%);opacity:0;transition:opacity .3s}
-  .mosca:hover{border-color:rgba(125,255,60,.35)}
-  .mosca:hover::before{opacity:1}
-  .mosca img{display:block;width:100%;height:190px;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-  .mosca:hover img{transform:translateY(-6px) scale(1.05)}
-  .mosca h3{margin:10px 0 2px;font-size:1.15rem}
-  .mosca p{margin:0;color:var(--suave);font-size:.92rem}
+  /* Moscas, sin cajas */
+  .moscas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px 18px;margin-top:40px}
+  .mosca{display:flex;flex-direction:column;justify-content:flex-end}
+  .mosca img{width:100%;height:auto;aspect-ratio:1.15;object-fit:contain;filter:drop-shadow(0 20px 14px rgba(0,0,0,.5));animation:vuela 3.2s ease-in-out infinite alternate}
+  .mosca:nth-child(2n) img{animation-duration:2.6s;animation-delay:-1.1s}.mosca:nth-child(3n) img{animation-duration:3.9s;animation-delay:-2.2s}
+  .mosca h3{margin-top:12px;font-size:1.25rem}.mosca p{color:var(--suave);font-size:.98rem;line-height:1.45;margin-top:4px;min-height:2.9em}
+  .jefa{grid-column:span 2;grid-row:span 2}.jefa img{animation:none;aspect-ratio:1}.jefa h3{font-size:clamp(1.7rem,3vw,2.6rem)}.jefa p{font-size:1.1rem}
+  @keyframes vuela{to{transform:translateY(-12px) rotate(2deg)}}
+  @media(max-width:860px){.moscas{grid-template-columns:1fr 1fr;gap:26px 16px}.jefa{grid-row:auto}.mosca:last-child{grid-column:span 2}.mosca:last-child img{width:60%;margin:auto}}
 
-  /* Galería con visor a pantalla completa */
-  .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:10px}
-  .rejilla img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;cursor:zoom-in;transition:transform .35s,filter .35s;filter:brightness(.9)}
-  .rejilla img:hover{transform:scale(1.02);filter:none}
-  dialog{border:0;padding:0;background:transparent;max-width:min(1400px,96vw)}
-  dialog::backdrop{background:rgba(0,0,0,.88);backdrop-filter:blur(4px)}
-  dialog img{display:block;width:100%;height:auto;border-radius:12px}
-  dialog p{text-align:center;color:var(--suave);margin:10px 0 0}
+  /* Infinito: los cuatro héroes parados en el escenario */
+  .infinito{margin-top:clamp(90px,13vw,170px);padding:clamp(190px,22vw,320px) 0 clamp(70px,9vw,120px);overflow:hidden}
+  .infinito::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(52,18,10,.8),transparent 62%),linear-gradient(180deg,rgba(70,24,12,.72),rgba(70,24,12,.5) 45%,rgba(34,14,10,.97) 76%)}
+  .infinito .sub{color:#f3e6dc}
+  .heroes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px);margin-top:36px}
+  .heroe .fig{position:relative;height:clamp(300px,37vw,500px);display:flex;align-items:flex-end;justify-content:center}
+  .heroe .fig::before{content:"";position:absolute;left:50%;bottom:-14px;width:96%;height:74px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent 46%),radial-gradient(closest-side,var(--c),transparent);transition:scale .4s var(--curva)}
+  .heroe picture{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
+  .heroe .fig img{height:100%;width:auto;flex:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4));transition:transform .4s var(--curva);transform-origin:50% 100%}
+  .zenko .fig img{margin-left:-14%}
+  @media(min-width:861px){.heroes{grid-template-columns:minmax(0,.86fr) minmax(0,1fr) minmax(0,1.42fr) minmax(0,1.06fr);gap:clamp(8px,1.4vw,20px)}.kronk .fig img{height:92%}.kelda .fig img{margin-left:-16%}.zenko .fig img{margin-left:0}}
+  @media(max-width:860px){.heroe.kronk .fig img{height:80%}}
+  .heroe:hover .fig img{transform:scale(1.06)}.heroe:hover .fig::before{scale:1.12}
+  .heroe .dat{margin-top:34px;font-size:1rem;color:#ead9cd}
+  .heroe h3{font-size:1.9rem;color:var(--texto);margin-bottom:8px}
+  .heroe b{display:block;color:var(--texto);font-size:1.08rem}
+  .hab{display:flex;gap:12px;align-items:flex-start}.hab img{flex:none;border-radius:50%}.heroe .dat p+p{margin-top:16px}
+  @media(max-width:860px){.heroes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -20px 0;padding:0 11vw 18px;gap:0;scrollbar-width:thin;scrollbar-color:#8a4a30 transparent}.heroe{flex:none;width:78vw;padding:0 10px;scroll-snap-align:center}.heroe .fig{height:min(400px,96vw)}}
 
-  /* Cierre */
-  .cierre{position:relative;margin-top:100px;padding:110px 20px;text-align:center;overflow:hidden;isolation:isolate}
-  .cierre img.fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:brightness(.4) saturate(1.1)}
-  .cierre::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--fondo),transparent 30%,transparent 70%,var(--fondo))}
-  .cierre .sub{margin-left:auto;margin-right:auto}
-  footer{padding:30px 20px 40px;color:var(--suave);font-size:.85rem;text-align:center}
-  footer a{color:var(--suave)}
+  dialog{border:0;padding:0;background:none;color:var(--texto);max-width:none;max-height:none}
+  dialog::backdrop{background:rgba(10,5,4,.92)}
+  dialog img{width:min(94vw,1700px);height:auto;max-height:90svh;object-fit:contain;border-radius:20px}
+  dialog button{position:fixed;top:14px;right:14px;width:46px;height:46px;border:0;border-radius:12px;background:var(--panel);color:var(--texto);font-size:1.4rem;cursor:pointer}
 
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.aparece{opacity:1;transform:none;transition:none}.tarjeta,.mosca,.mosca img{transition:none}.bajar::after{animation:none}}
+  .cierre{margin-top:clamp(80px,12vw,150px);padding:clamp(210px,25vw,370px) 0 70px;overflow:hidden}
+  .cierre .esc{object-position:50% 30%}
+  .cierre::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--fondo) 4%,rgba(24,12,10,.86) 50%,rgba(24,12,10,.45))}
+  .cierre .sub{color:#efe4dc}
+  .pasos{list-style:none;margin:36px 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .pasos li{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:26px 26px 28px;border-radius:18px;background:rgba(38,20,15,.95);box-shadow:inset 0 0 0 2px var(--verde)}
+  .pasos .pronto{box-shadow:inset 0 0 0 1px var(--borde)}
+  .num{font:700 3.4rem/1 Titulos,sans-serif;color:var(--verde);transform:skewX(-7deg)}
+  .pronto .num{color:#7c84a3}
+  .pasos h3{margin:14px 0 8px;font-size:1.4rem}
+  .pasos p{color:#e3d3c9;margin-bottom:20px}
+  .pasos .boton,.espera{margin-top:auto}
+  .espera{color:#c0c6d9;font-size:.95rem;font-weight:600}
+  .listo .num::after{content:" ✓"}
+  .aviso{margin-top:22px;padding:14px 18px;border-radius:12px;background:#3a2c10;max-width:70ch}.aviso a{color:#fff}
+  @media(max-width:860px){.pasos{grid-template-columns:minmax(0,1fr)}.pasos li{display:grid;grid-template-columns:52px 1fr;padding:20px}.num{grid-row:1/4;font-size:2.8rem}.pasos h3{margin:4px 0 6px}.pasos p{margin-bottom:14px}.pasos .boton{justify-self:start}}
+  footer{padding:30px 0 44px;color:var(--suave);font-size:.92rem;border-top:1px solid var(--borde)}
+  footer .ancho{display:flex;flex-wrap:wrap;gap:8px 26px}
+  footer a{color:inherit}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header class="barra" id="barra">
-  <a class="cabeza" href="./"><img src="img/icono.webp" alt="" width="36" height="36">Flies Must Die</a>
-  <nav>
-    <a href="#trailers">Tráilers</a><a href="#planetas">Planetas</a><a href="#moscas">Moscas</a><a href="#galeria-sec">Galería</a>
-    <a class="mini-boton" href="testers.html">Probarlo</a>
-  </nav>
+  <a class="cabeza" href="#inicio"><img src="img/icono.webp" alt="" width="36" height="36"><span>Flies Must Die</span></a>
+  <nav aria-label="Secciones"><a href="#heroes">Héroes</a><a href="#planetas">Planetas</a><a href="#moscas">Moscas</a><a href="#tester">Tester</a></nav>
 </header>
 
-<div class="portada" id="portada">
-  <img class="poster" src="img/fondo.jpg" alt="" id="poster">
-  <div class="caja">
-    <span class="estado">Android · en pruebas</span>
-    <h1><img src="img/logo.webp" alt="Flies Must Die" width="820" height="740"></h1>
-    <p class="intro">Eres un alien harto de las moscas mutantes. Dispara y sobrevive en 8 planetas.</p>
-    <div class="acciones">
-      <a class="boton" href="testers.html">Quiero probarlo</a>
-      <a class="boton fantasma" href="#trailers">Ver tráiler</a>
+<div class="portada" id="inicio">
+  <img class="fondo" src="img/portada.webp" alt="" fetchpriority="high">
+  <div class="ancho"><div class="caja">
+    <h1 class="alto"><img class="ala ala-i" src="img/logo-ala-i.webp" alt="" width="800" height="928"><img class="ala ala-d" src="img/logo-ala-d.webp" alt="" width="800" height="928"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/logo-quieto.webp"><img src="img/logo-anim.webp" alt="Flies Must Die" width="800" height="1140"></picture></h1>
+    <p class="lema">Eres un alien harto de las moscas mutantes. Dispara y sobrevive en 8 planetas.</p>
+    <div>
+      <a class="boton" href="#tester">Quiero ser tester</a>
+      <p class="nota">Gratis para Android, en pruebas. Se juega sin conexión.</p>
     </div>
-    <span class="nota">Gratis. Se juega sin conexión.</span>
-  </div>
-  <span class="bajar" aria-hidden="true"></span>
+  </div></div>
 </div>
 
 <main>
-  <section id="trailers" class="ancho">
-    <p class="etiqueta aparece">Tráilers</p>
-    <h2 class="aparece">Míralo en acción</h2>
-    <div class="aparece">
-      <div class="escenario" id="escenario">
-        <video id="vid" controls playsinline preload="none" poster="img/portada-epico.jpg"></video>
-        <img id="foto" alt="" hidden>
-      </div>
-      <div class="minis" id="minis"></div>
+  <div class="universo" id="trailers"><div class="ancho">
+    <h2>Tráilers</h2>
+    <div class="escenario"><video id="vid" controls muted playsinline preload="none" poster="img/v-epico.webp" src="video/epico-2.0.mp4"></video><button type="button" class="sonido" id="sonido">Activar sonido</button></div>
+    <div class="minis" id="minis">
+        <button type="button" data-v="epico" aria-current="true"><img src="img/v-epico.webp" alt="" loading="lazy"><span>Épico</span></button>
+        <button type="button" data-v="heroes" aria-current="false"><img src="img/v-heroes.webp" alt="" loading="lazy"><span>Héroes</span></button>
+        <button type="button" data-v="equipo" aria-current="false"><img src="img/v-equipo.webp" alt="" loading="lazy"><span>Equipo</span></button>
+        <button type="button" data-v="bestiario" aria-current="false"><img src="img/v-bestiario.webp" alt="" loading="lazy"><span>Moscas</span></button>
+        <button type="button" data-v="mecanicas" aria-current="false"><img src="img/v-mecanicas.webp" alt="" loading="lazy"><span>Mecánicas</span></button>
+        <button type="button" data-v="refugios" aria-current="false"><img src="img/v-refugios.webp" alt="" loading="lazy"><span>Refugios</span></button>
+        <button type="button" data-v="cinematica" aria-current="false"><img src="img/v-cinematica.webp" alt="" loading="lazy"><span>Cinemática</span></button>
     </div>
-  </section>
+  </div></div>
 
-  <section id="planetas" class="ancho">
-    <p class="etiqueta aparece">8 planetas</p>
-    <h2 class="aparece">Cada planeta, su peligro</h2>
-    <p class="sub aparece">Cada uno con su clima, y el clima también ayuda a las moscas.</p>
-    <div class="tabs aparece" id="tabs" role="tablist" aria-label="Planetas"></div>
-    <div class="carrusel juego" id="carPlaneta" aria-roledescription="carrusel" aria-label="Capturas del planeta"></div>
+  <div class="infinito" id="heroes"><img class="esc" src="img/f-heroes.webp" alt="" loading="lazy"><div class="ancho">
+    <h2>Héroes</h2>
+    <p class="sub">Empiezas con Zix. En tu viaje encuentras a Kelda, Kronk y ZenKo.</p>
+    <div class="heroes">
+      <article class="heroe zix" style="--c:#2f86c4"><div class="fig"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/h-zix.webp"><img src="img/zix-anim.webp" alt="Zix con su pistola Vrok 400" width="525" height="620" loading="lazy"></picture></div>
+        <div class="dat"><h3>Zix</h3><p><b>Vrok 400</b>Pistola de energía. Dispara rápido y sin detenerse.</p><p class="hab"><img src="img/h-sobrecarga.webp" alt="" width="56" height="56" loading="lazy"><span><b>Sobrecarga</b>Dispara ráfagas a las moscas que tenga cerca.</span></p></div></article>
+      <article class="heroe kelda" style="--c:#7d55d0"><div class="fig"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/h-kelda.webp"><img src="img/kelda-anim.webp" alt="Kelda con su rifle Ixal 36" width="525" height="620" loading="lazy"></picture></div>
+        <div class="dat"><h3>Kelda</h3><p><b>Ixal 36</b>Rifle de precisión para atacar de lejos.</p><p class="hab"><img src="img/h-torreta.webp" alt="" width="56" height="56" loading="lazy"><span><b>Torreta Ixal Oru</b>La colocas donde quieras y dispara sola.</span></p></div></article>
+      <article class="heroe kronk" style="--c:#dc6420"><div class="fig"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/h-kronk.webp"><img src="img/kronk-anim.webp" alt="Kronk con sus guantes Drahk 216" width="700" height="620" loading="lazy"></picture></div>
+        <div class="dat"><h3>Kronk</h3><p><b>Drahk 216</b>Guantes de presión. Dos golpes y un remate cargado.</p><p class="hab"><img src="img/h-descarga.webp" alt="" width="56" height="56" loading="lazy"><span><b>Descarga circular de calor</b>Atrae a las moscas ligeras y las quema.</span></p></div></article>
+      <article class="heroe zenko" style="--c:#2f9a68"><div class="fig"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/h-zenko.webp"><img src="img/zenko-anim.webp" alt="ZenKo con su espada Suhn" width="675" height="620" loading="lazy"></picture></div>
+        <div class="dat"><h3>ZenKo</h3><p><b>Suhn</b>Espada de energía. Corta a varias moscas a la vez.</p><p class="hab"><img src="img/h-torbellino.webp" alt="" width="56" height="56" loading="lazy"><span><b>Torbellino</b>Salta de mosca en mosca y las corta.</span></p></div></article>
+    </div>
+  </div></div>
+
+  <section id="planetas">
+    <div class="ancho"><h2>8 planetas</h2><p class="sub">Cada uno tiene su propio clima. Toca un planeta para verlo.</p></div>
+    <div class="carriles" id="carriles">
+    <button class="carril" type="button" aria-expanded="true"><img src="img/p-ferrox.webp" alt="" loading="lazy"><span class="txt"><strong>Ferrox</strong><span class="que">Desierto con tormentas de polvo.</span></span></button>
+    <button class="carril" type="button" aria-expanded="false"><img src="img/p-crionix.webp" alt="" loading="lazy"><span class="txt"><strong>Crionix</strong><span class="que">Las ventiscas congelan tu arma.</span></span></button>
+    <button class="carril" type="button" aria-expanded="false"><img src="img/p-magmora.webp" alt="" loading="lazy"><span class="txt"><strong>Magmora</strong><span class="que">El calor de los volcanes sobrecalienta tu arma.</span></span></button>
+    <button class="carril" type="button" aria-expanded="false"><img src="img/p-micelia.webp" alt="" loading="lazy"><span class="txt"><strong>Micelia</strong><span class="que">Las esporas te hacen ver moscas que no existen.</span></span></button>
+    <button class="carril" type="button" aria-expanded="false"><img src="img/p-chataris.webp" alt="" loading="lazy"><span class="txt"><strong>Chataris</strong><span class="que">Basurero espacial con gas tóxico.</span></span></button>
+    <button class="carril" type="button" aria-expanded="false"><img src="img/p-opsira.webp" alt="" loading="lazy"><span class="txt"><strong>Opsira</strong><span class="que">Frutas gigantes podridas y jugo pegajoso.</span></span></button>
+    <button class="carril" type="button" aria-expanded="false"><img src="img/p-cristalia.webp" alt="" loading="lazy"><span class="txt"><strong>Cristalia</strong><span class="que">Lluvia de cristales afilados.</span></span></button>
+    <button class="carril" type="button" aria-expanded="false"><img src="img/p-zhorum.webp" alt="" loading="lazy"><span class="txt"><strong>Zhorum</strong><span class="que">El último planeta, en ruinas y lleno de colmenas.</span></span></button>
+    </div>
+    <div class="ancho"><div class="fotos" id="fotos"></div></div>
   </section>
 
   <section id="moscas" class="ancho">
-    <p class="etiqueta aparece">Bestiario</p>
-    <h2 class="aparece">Conoce a las moscas</h2>
-    <p class="sub aparece">Mutaron, crecieron y cada una pelea a su manera.</p>
-    <div class="moscas" id="listaMoscas"></div>
+    <div class="con-nido">
+      <div><h2>Moscas</h2><p class="sub madriguera-nota" aria-live="polite">Toca la madriguera para que salgan. También puedes tocar las moscas de abajo. Te van a atacar: tócalas para matarlas.</p></div>
+      <button class="madriguera" type="button" disabled aria-label="Madriguera: soltar una mosca" data-moscas="mosca,kamikaze,glotona,salivex,patinadora,prisma,pelotera,iman,excavadora,bombardera,geoda,hifera"><img src="img/mob/nido.webp" alt="" width="720" height="720" loading="lazy"></button>
+    </div>
+    <div class="moscas">
+      <article class="mosca jefa"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/mob/vorax.webp"><img src="img/mob/vorax-anim.webp" alt="Reina Vórax caminando" width="520" height="520" loading="lazy"></picture><h3>Reina Vórax</h3><p>Es la jefa final.</p></article>
+      <article class="mosca"><img data-m="glotona" src="img/mob/glotona.webp" alt="Glotona" width="420" height="420" loading="lazy"><h3>Glotona</h3><p>Va por la fruta y se la come.</p></article>
+      <article class="mosca"><img data-m="pelotera" src="img/mob/pelotera.webp" alt="Pelotera" width="420" height="420" loading="lazy"><h3>Pelotera</h3><p>Empuja una bola de chatarra.</p></article>
+      <article class="mosca"><img data-m="patinadora" src="img/mob/patinadora.webp" alt="Patinadora" width="420" height="420" loading="lazy"><h3>Patinadora</h3><p>Se desliza por el hielo de Crionix.</p></article>
+      <article class="mosca"><img data-m="bombardera" src="img/mob/bombardera.webp" alt="Bombardera" width="420" height="420" loading="lazy"><h3>Bombardera</h3><p>Suelta bombas desde el aire.</p></article>
+      <article class="mosca"><img data-m="kamikaze" src="img/mob/kamikaze.webp" alt="Moskamikaze" width="420" height="420" loading="lazy"><h3>Moskamikaze</h3><p>Vuela hacia ti y explota.</p></article>
+      <article class="mosca"><img data-m="salivex" src="img/mob/salivex.webp" alt="Salivex" width="420" height="420" loading="lazy"><h3>Salivex</h3><p>Te escupe desde lejos.</p></article>
+      <article class="mosca"><img data-m="excavadora" src="img/mob/excavadora.webp" alt="Fosora" width="420" height="420" loading="lazy"><h3>Fosora</h3><p>Aparece en Ferrox.</p></article>
+      <article class="mosca"><img data-m="iman" src="img/mob/iman.webp" alt="Imán" width="420" height="420" loading="lazy"><h3>Imán</h3><p>Aparece en Chataris.</p></article>
+      <article class="mosca"><img data-m="prisma" src="img/mob/prisma.webp" alt="Prisma" width="420" height="420" loading="lazy"><h3>Prisma</h3><p>Aparece en Cristalia.</p></article>
+      <article class="mosca"><img data-m="geoda" src="img/mob/geoda.webp" alt="Geoda" width="420" height="420" loading="lazy"><h3>Geoda</h3><p>Aparece en Cristalia.</p></article>
+      <article class="mosca"><img data-m="hifera" src="img/mob/hifera.webp" alt="Hífera" width="420" height="420" loading="lazy"><h3>Hífera</h3><p>Aparece en Micelia.</p></article>
+    </div>
   </section>
 
-  <section id="galeria-sec" class="ancho">
-    <p class="etiqueta aparece">Galería</p>
-    <h2 class="aparece">Capturas</h2>
-    <div class="rejilla" id="galeria"></div>
-  </section>
-
-  <div class="cierre">
-    <img class="fondo" src="img/portada-epico.jpg" alt="" loading="lazy">
-    <h2 class="aparece">Está en pruebas y faltan testers</h2>
-    <p class="sub aparece">Son tres pasos con tu cuenta de Google: te unes, aceptas la prueba y lo descargas.</p>
-    <a class="boton aparece" href="testers.html">Quiero probarlo</a>
+  <div class="cierre" id="tester">
+    <img class="esc" src="img/f-cierre.webp" alt="" loading="lazy">
+    <div class="ancho">
+      <h2>Cómo ser tester</h2>
+      <p class="sub">Son tres pasos. Usa la misma cuenta de Google en todos y en la Play Store de tu teléfono.</p>
+      <div class="aviso" id="aviso" hidden>Abriste esta página dentro de Facebook o Instagram, donde no está tu cuenta de Google. Toca <b>⋮</b> arriba a la derecha y elige <b>Abrir en el navegador</b><span id="enChrome">, o <a href="#">ábrela en Chrome</a></span>.</div>
+      <ol class="pasos">
+        <li id="p1"><span class="num" aria-hidden="true">1</span><h3>Únete al grupo</h3><p>Es un grupo de Google. Toca "Unirse al grupo" y regresa a esta página. No recibirás correos.</p><a class="boton" href="https://groups.google.com/g/fliesmustdie-testers" target="_blank" rel="noopener">Unirme al grupo</a></li>
+        <li id="p2"><span class="num" aria-hidden="true">2</span><h3>Acepta ser tester</h3><p>Entra con la misma cuenta y toca "Convertirse en verificador".</p><a class="boton" href="https://play.google.com/apps/testing/com.fliesmustdie.game" target="_blank" rel="noopener">Aceptar la prueba</a></li>
+        <li id="p3"><span class="num" aria-hidden="true">3</span><h3>Descárgalo</h3><p>Instálalo desde la Play Store y sigue inscrito al menos 14 días. Si dice que no está disponible, espera unos minutos.</p><a class="boton" href="https://play.google.com/store/apps/details?id=com.fliesmustdie.game" target="_blank" rel="noopener">Abrir en la Play Store</a></li>
+      </ol>
+      <p class="sub">Si algo falla, escríbenos a <a href="mailto:geckoappsdev@gmail.com?subject=Flies%20Must%20Die">geckoappsdev@gmail.com</a> con el modelo de tu celular.</p>
+    </div>
   </div>
 </main>
 
-<dialog id="visorFoto"><img alt=""><p></p></dialog>
-
-<footer>
-  Flies Must Die · <a href="https://br105.github.io/">Gecko Apps</a> ·
-  <a href="privacidad.html">Política de privacidad</a> ·
+<footer><div class="ancho">
+  <span>Flies Must Die, de <a href="https://br105.github.io/">Gecko Apps</a></span>
+  <a href="privacidad.html">Política de privacidad</a>
   <a href="mailto:geckoappsdev@gmail.com?subject=Flies%20Must%20Die">geckoappsdev@gmail.com</a>
-</footer>
+</div></footer>
+
+<dialog id="visor" aria-label="Captura en grande"><button type="button" aria-label="Cerrar">&times;</button><img alt=""></dialog>
 
 <script>
-  // ---------- Visor ----------
-  // v: video (se elige la versión ligera en celular), i: imagen. p: miniatura.
-  var movil = innerWidth < 700;
-  var medios = [
-    { v: movil ? 'video/trailer-epico-movil.mp4' : 'video/trailer-epico.mp4', p: 'img/portada-epico.jpg', t: 'Tráiler épico' },
-    { v: movil ? 'video/trailer-movil.mp4' : 'video/trailer.mp4', p: 'img/portada-trailer.jpg', t: 'Tráiler' },
-    { v: 'video/corriendo.mp4', p: 'img/p-corriendo.jpg', t: 'Jugabilidad' }
-  ];
-  var vid = document.getElementById('vid'), foto = document.getElementById('foto'), minis = document.getElementById('minis');
-  function ver(n, tocar) {
-    var m = medios[n];
-    vid.pause();
-    if (m.v) {
-      if (vid.getAttribute('src') !== m.v) { vid.poster = m.p; vid.src = m.v; }
-      vid.hidden = false; foto.hidden = true;
-      if (tocar) vid.play();
-    } else {
-      foto.src = m.i; foto.alt = m.t; foto.hidden = false; vid.hidden = true;
-    }
-    [].forEach.call(minis.children, function (b, k) { b.setAttribute('aria-current', k === n); });
-  }
-  medios.forEach(function (m, n) {
-    var b = document.createElement('button');
-    b.setAttribute('aria-label', m.t); b.title = m.t;
-    if (m.v) b.className = 'play';
-    b.innerHTML = '<img src="' + (m.p || m.i) + '" alt="" loading="lazy" width="132" height="74">';
-    b.addEventListener('click', function () { ver(n, true); });
-    minis.appendChild(b);
-  });
-  ver(0, false);
+  addEventListener('scroll', function () { document.getElementById('barra').classList.toggle('solida', scrollY > innerHeight * .6); }, { passive: true });
 
-  // ---------- Carruseles 3D ----------
-  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function carrusel(caja, fotos) {
-    caja.innerHTML = '<div class="escena3d"><div class="pista"></div></div><div class="leyenda"></div><div class="puntos"></div>';
-    var escena = caja.firstChild, pista = escena.firstChild, leyenda = caja.children[1], puntos = caja.children[2];
-    var n = fotos.length, actual = 0, arrastre = 0, tarjetas = [], reloj, x0 = null;
-    fotos.forEach(function (f, i) {
-      var t = document.createElement('div');
-      t.className = 'tarjeta' + (f.juego ? ' juego' : '');
-      t.innerHTML = '<img src="' + f.src + '" alt="' + f.alt + '" loading="' + (i < 3 ? 'eager' : 'lazy') + '">';
-      t.addEventListener('click', function () { if (Math.abs(arrastre) < 6) ir(i); });
-      pista.appendChild(t); tarjetas.push(t);
-      var b = document.createElement('button');
-      b.setAttribute('aria-label', f.alt);
-      b.addEventListener('click', function () { ir(i); });
-      puntos.appendChild(b);
-    });
-    function paso() { return tarjetas[0].offsetWidth * 0.62; }
-    function delta(i, extra) { var d = i - actual - extra; while (d > n / 2) d -= n; while (d < -n / 2) d += n; return d; }
-    function pintar(extra) {
-      extra = extra || 0; var p = paso();
-      tarjetas.forEach(function (t, i) {
-        var d = delta(i, extra), a = Math.abs(d);
-        t.style.transform = 'translateX(' + (d * p) + 'px) translateZ(' + (-a * 160) + 'px) rotateY(' + Math.max(-40, Math.min(40, -d * 30)) + 'deg) scale(' + (1 - 0.25 * Math.min(a, 1)) + ')';
-        t.style.opacity = a > 2.4 ? 0 : 1 - a * 0.25;
-        t.style.filter = 'brightness(' + (1 - Math.min(a, 2) * 0.28) + ')';
-        t.style.zIndex = 10 - Math.round(a);
-      });
-      leyenda.textContent = fotos[actual].alt;
-      [].forEach.call(puntos.children, function (b, i) { b.setAttribute('aria-current', i === actual); });
-    }
-    function ir(i) { actual = (i + n) % n; pintar(); reiniciar(); }
-    function reiniciar() { clearInterval(reloj); if (!quieto && n > 1) reloj = setInterval(function () { if (!document.hidden) ir(actual + 1); }, 3600); }
-    escena.addEventListener('pointerdown', function (e) { x0 = e.clientX; arrastre = 0; escena.classList.add('arrastrando'); clearInterval(reloj); });
-    window.addEventListener('pointermove', function (e) { if (x0 === null) return; arrastre = e.clientX - x0; pintar(-arrastre / paso()); });
-    window.addEventListener('pointerup', function () {
-      if (x0 === null) return;
-      escena.classList.remove('arrastrando'); ir(actual + Math.round(-arrastre / paso())); x0 = null; arrastre = 0;
-    });
-    window.addEventListener('resize', function () { pintar(); });
-    pintar(); reiniciar();
-    return function () { clearInterval(reloj); };
+  // Video de portada, solo si no piden menos movimiento ni ahorro de datos
+  var c = navigator.connection;
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches && !(c && (c.saveData || /2g|3g/.test(c.effectiveType || '')))) {
+    var f = document.createElement('video'); f.muted = f.loop = f.playsInline = f.autoplay = true; f.setAttribute('aria-hidden', 'true');
+    f.src = 'video/portada-2.0.mp4'; f.addEventListener('playing', function () { document.querySelector('.portada .fondo').after(f); }, { once: true }); f.play().catch(function () {});
   }
 
-  // Gameplay: una pestaña por planeta. juego: captura del celular con controles.
-  // Gameplay: una pestaña por planeta, capturas del celular con controles.
-  var planetas = [
-    ['Ferrox', [{ src: 'img/g-ferrox-1.webp', alt: 'Zix contra el enjambre en el desierto' }, { src: 'img/g-ferrox-2.webp', alt: 'Disparando entre las rocas' }, { src: 'img/g-ferrox-3.webp', alt: 'La Sobrecarga: copias de Zix' }]],
-    ['Crionix', [{ src: 'img/g-crionix-1.webp', alt: 'Las Patinadoras en la nieve' }, { src: 'img/g-crionix-2.webp', alt: 'Disparando en plena nevada' }, { src: 'img/g-crionix-3.webp', alt: 'La Sobrecarga sobre el hielo' }]],
-    ['Magmora', [{ src: 'img/g-magmora-1.webp', alt: 'Moscas entre la lava' }, { src: 'img/g-magmora-2.webp', alt: 'Una Bombardera al fondo, junto al volcán' }, { src: 'img/g-magmora-3.webp', alt: 'La Sobrecarga entre la lava' }]],
-    ['Chataris', [{ src: 'img/g-chataris-1.webp', alt: 'La Pelotera y su bola de chatarra' }, { src: 'img/g-chataris-2.webp', alt: 'Gas tóxico entre la chatarra' }, { src: 'img/g-chataris-3.webp', alt: 'La Sobrecarga en el depósito' }]],
-    ['Opsira', [{ src: 'img/g-opsira-1.webp', alt: 'La Glotona va por la fruta' }, { src: 'img/g-opsira-2.webp', alt: 'Disparando entre las frutas' }, { src: 'img/g-opsira-3.webp', alt: 'La Sobrecarga en Opsira' }]],
-    ['Micelia', [{ src: 'img/g-micelia-1.webp', alt: 'Las esporas brillan de noche' }, { src: 'img/g-micelia-2.webp', alt: 'Disparando entre hongos' }, { src: 'img/g-micelia-3.webp', alt: 'La Sobrecarga en Micelia' }]],
-    ['Cristalia', [{ src: 'img/g-cristalia-1.webp', alt: 'Disparando entre cristales' }, { src: 'img/g-cristalia-2.webp', alt: 'El enjambre en Cristalia' }, { src: 'img/g-cristalia-3.webp', alt: 'La Sobrecarga en Cristalia' }]],
-    ['Zhorum', [{ src: 'img/g-zhorum-1.webp', alt: 'Las crías de la Reina' }, { src: 'img/g-zhorum-2.webp', alt: 'Disparando en Zhorum' }, { src: 'img/g-zhorum-3.webp', alt: 'La Sobrecarga en Zhorum' }]]
-  ];
-  var tabs = document.getElementById('tabs'), carPlaneta = document.getElementById('carPlaneta'), parar = null;
-  function planeta(k) {
-    if (parar) parar();
-    [].forEach.call(tabs.children, function (b, i) { b.setAttribute('aria-selected', i === k); b.tabIndex = i === k ? 0 : -1; });
-    parar = carrusel(carPlaneta, planetas[k][1]);
-  }
-  planetas.forEach(function (p, k) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = p[0];
-    b.addEventListener('click', function () { planeta(k); });
-    b.addEventListener('keydown', function (e) {
-      var m = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (m) { var j = (k + m + planetas.length) % planetas.length; planeta(j); tabs.children[j].focus(); }
+  var vid = document.getElementById('vid'), minis = document.querySelectorAll('#minis button');
+  minis.forEach(function (b) {
+    b.addEventListener('click', function () {
+      minis.forEach(function (o) { o.setAttribute('aria-current', o === b); });
+      vid.poster = 'img/v-' + b.dataset.v + '.webp'; vid.src = 'video/' + b.dataset.v + '-2.0.mp4'; vid.play().catch(function () {});
     });
-    tabs.appendChild(b);
   });
-  planeta(0);
+  // El tráiler corre solo y sin sonido mientras se ve; al terminar sigue el otro. Si lo pausan, se queda en pausa
+  var sonido = document.getElementById('sonido'), aLaVista = false, pausado = false;
+  sonido.addEventListener('click', function () { vid.muted = false; if (!vid.volume) vid.volume = 1; vid.play().catch(function () {}); });
+  vid.addEventListener('volumechange', function () { sonido.hidden = !vid.muted; });
+  vid.addEventListener('pause', function () { if (aLaVista && !vid.ended) pausado = true; });
+  vid.addEventListener('play', function () { pausado = false; });
+  vid.addEventListener('ended', function () { var i = [].findIndex.call(minis, function (o) { return o.getAttribute('aria-current') === 'true'; }); minis[(i + 1) % minis.length].click(); });
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches && !(c && (c.saveData || /2g|3g/.test(c.effectiveType || '')))) new IntersectionObserver(function (es) {
+    aLaVista = es[es.length - 1].isIntersecting;
+    if (!aLaVista) vid.pause(); else if (!pausado && !vid.ended) vid.play().catch(function () {});
+  }, { threshold: .5 }).observe(vid);
 
-  // Galería: cuadros del tráiler épico (dic-2026), con la cara nueva de Zix
-  [
-    ['t-ferrox-enjambre', 'Zix dispara al enjambre en Ferrox'],
-    ['t-magmora-explosion', 'Una granada explota en Magmora'],
-    ['t-magmora-salto', 'Zix salta sobre la lava en Magmora'],
-    ['t-crionix-patinadora', 'Una Patinadora en Crionix'],
-    ['t-chataris-pelotera', 'La Pelotera y su bola en Chataris'],
-    ['t-chataris-explosion', 'Explosiones en Chataris'],
-    ['t-opsira-glotona', 'Zix contra la oleada en Opsira'],
-    ['t-micelia-rodeado', 'El hongo alucinógeno de Micelia'],
-    ['t-cristalia-disparo', 'Una granada en Cristalia'],
-    ['t-ferrox-sobrecarga', 'La Sobrecarga: Zix y sus copias'],
-    ['t-zhorum-reina', 'La Reina Vórax'],
-    ['t-reina-cerca', 'Zix le dispara a la Reina Vórax']
-  ].forEach(function (f) {
-    var i = document.createElement('img'); i.src = 'img/' + f[0] + '.webp'; i.alt = f[1]; i.loading = 'lazy'; i.width = 1600; i.height = 900;
-    document.getElementById('galeria').appendChild(i);
+  var fotos = {
+    Ferrox: ['Zix contra el enjambre en el desierto', 'Zix junto a su refugio', 'Zix con la Sobrecarga'],
+    Crionix: ['Kelda y su torreta en la nieve', 'Kelda bajo la aurora', 'La Sobrecarga sobre el hielo'],
+    Magmora: ['Kronk contra las moscas', 'La Sobrecarga junto al volcán', 'La descarga de calor de Kronk'],
+    Micelia: ['Hongos y esporas de noche', 'Zix entre hongos gigantes', 'La Sobrecarga en Micelia'],
+    Chataris: ['La Pelotera y su bola de chatarra', 'Gas tóxico entre la chatarra', 'La Sobrecarga en Chataris'],
+    Opsira: ['ZenKo con su espada', 'ZenKo entre las frutas', 'La Sobrecarga en Opsira'],
+    Cristalia: ['Zix entre los cristales', 'El enjambre en Cristalia', 'La Sobrecarga en Cristalia'],
+    Zhorum: ['El enjambre en las calles', 'Zix en las ruinas', 'La Sobrecarga en Zhorum']
+  };
+  var caja = document.getElementById('fotos'), visor = document.getElementById('visor'), grande = visor.querySelector('img'), carriles = document.querySelectorAll('.carril');
+  function planeta(b) {
+    var n = b.querySelector('strong').textContent;
+    carriles.forEach(function (o) { o.setAttribute('aria-expanded', o === b); });
+    caja.innerHTML = fotos[n].map(function (t, i) { return '<button type="button"><img src="img/g-' + n.toLowerCase() + '-' + (i + 1) + '.webp" alt="' + t + '" loading="lazy" width="1170" height="540"></button>'; }).join('');
+  }
+  carriles.forEach(function (b) { b.addEventListener('click', function () { planeta(b); }); }); planeta(carriles[0]);
+  caja.addEventListener('click', function (e) { var i = e.target.closest('button'); if (i) { i = i.firstChild; grande.src = i.src; grande.alt = i.alt; visor.showModal(); } });
+  visor.addEventListener('click', function (e) { if (e.target !== grande) visor.close(); });
+
+  var ua = navigator.userAgent;
+  if (/FBAN|FBAV|FB_IAB|Instagram/i.test(ua)) {
+    document.getElementById('aviso').hidden = false;
+    if (/Android/i.test(ua)) document.querySelector('#enChrome a').href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
+    else document.getElementById('enChrome').remove();
+  }
+  ['p1', 'p2', 'p3'].forEach(function (id) {
+    var li = document.getElementById(id);
+    try { if (localStorage['fmd_' + id]) li.classList.add('listo'); } catch (e) {}
+    li.querySelector('a').addEventListener('click', function () { li.classList.add('listo'); try { localStorage['fmd_' + id] = 1; } catch (e) {} });
   });
-
 </script>
-<script>
-  // ---------- Capa interactiva ----------
-  var calma = matchMedia('(prefers-reduced-motion: reduce)').matches, c = navigator.connection, ahorro = c && (c.saveData || /2g|3g/.test(c.effectiveType || ''));
-  // Video de fondo: solo si no piden menos movimiento ni ahorro de datos
-  if (!calma && !ahorro) {
-    var v = document.createElement('video');
-    v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.setAttribute('aria-hidden', 'true');
-    v.poster = 'img/fondo.jpg'; v.src = 'video/fondo.mp4';
-    v.addEventListener('playing', function () { document.getElementById('poster').remove(); }, { once: true });
-    document.getElementById('portada').prepend(v);
-  }
-  // Barra y paralaje de la portada
-  var barra = document.getElementById('barra'), portada = document.getElementById('portada'), pend = false;
-  addEventListener('scroll', function () {
-    if (pend) return; pend = true;
-    requestAnimationFrame(function () {
-      pend = false; var y = scrollY;
-      barra.classList.toggle('solida', y > 40);
-      if (!calma && y < innerHeight) { var f = portada.querySelector('video,.poster'); if (f) f.style.transform = 'translateY(' + y * 0.3 + 'px) scale(' + (1 + y / innerHeight * 0.08) + ')'; }
-    });
-  }, { passive: true });
-  // El fondo de Planetas toma el color del planeta elegido
-  var tonos = ['#8a4a12', '#3f6f8f', '#8a2410', '#5a5a3a', '#6a2a5a', '#2a6a4a', '#3a6a8a', '#5a3a2a'];
-  [].forEach.call(document.querySelectorAll('#tabs button'), function (b, k) {
-    b.addEventListener('click', function () { document.getElementById('planetas').style.setProperty('--tono', tonos[k]); });
-  });
-  document.getElementById('planetas').style.setProperty('--tono', tonos[0]);
-  // Bestiario
-  [['glotona', 'Glotona', 'Va directo por la fruta y se la come.'],
-   ['pelotera', 'Pelotera', 'Empuja una bola de chatarra.'],
-   ['patinadora', 'Patinadora', 'Se desliza por el hielo de Crionix.'],
-   ['bombardera', 'Bombardera', 'Suelta bombas desde el aire.'],
-   ['kamikaze', 'Moskamikaze', 'Se lanza directo contra ti.'],
-   ['salivex', 'Salivex', 'Te escupe desde lejos.'],
-   ['excavadora', 'Fosora', 'Se encuentra en Ferrox.'],
-   ['iman', 'Imán', 'Se encuentra en Chataris.'],
-   ['prisma', 'Prisma', 'Se encuentra en Cristalia.'],
-   ['geoda', 'Geoda', 'Se encuentra en Cristalia.'],
-   ['setona', 'Setona', 'Se encuentra en Micelia.'],
-   ['hifera', 'Hífera', 'Se encuentra en Micelia.'],
-   ['vorax', 'Reina Vórax', 'La reina del enjambre.']
-  ].forEach(function (m) {
-    var a = document.createElement('article'); a.className = 'mosca aparece';
-    a.innerHTML = '<img src="img/mob/' + m[0] + '.webp" alt="' + m[1] + '" loading="lazy" width="420" height="420"><h3>' + m[1] + '</h3><p>' + m[2] + '</p>';
-    if (!calma) a.addEventListener('pointermove', function (e) {
-      var r = a.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      a.style.setProperty('--mx', x * 100 + '%'); a.style.setProperty('--my', y * 100 + '%');
-      a.style.setProperty('--ry', (x - .5) * 10 + 'deg'); a.style.setProperty('--rx', (.5 - y) * 10 + 'deg');
-    });
-    a.addEventListener('pointerleave', function () { a.style.setProperty('--rx', 0); a.style.setProperty('--ry', 0); });
-    document.getElementById('listaMoscas').appendChild(a);
-  });
-  // Galería: tocar una foto la abre en grande
-  var visor = document.getElementById('visorFoto');
-  [].forEach.call(document.querySelectorAll('#galeria img'), function (i) {
-    i.classList.add('aparece');
-    i.addEventListener('click', function () { visor.querySelector('img').src = i.src; visor.querySelector('img').alt = i.alt; visor.querySelector('p').textContent = i.alt; visor.showModal(); });
-  });
-  visor.addEventListener('click', function () { visor.close(); });
-  // Aparecer al bajar
-  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-  [].forEach.call(document.querySelectorAll('.aparece'), function (el, i) { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
-</script>
+<script src="mosca.js" defer></script>
 </body>
 </html>
